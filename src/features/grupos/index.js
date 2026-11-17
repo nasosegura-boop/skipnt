@@ -1,0 +1,1 @@
+export { GruposView } from './components/GruposView.jsx'

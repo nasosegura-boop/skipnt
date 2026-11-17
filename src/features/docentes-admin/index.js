@@ -1,0 +1,1 @@
+export { DocentesView } from './components/DocentesView.jsx'

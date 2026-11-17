@@ -1,0 +1,1 @@
+export { CalendarioView } from './components/calendarioView.jsx'

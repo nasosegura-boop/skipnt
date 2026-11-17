@@ -1,0 +1,1 @@
+export { AlumnosRegistroView } from './components/AlumnosRegistroView.jsx'

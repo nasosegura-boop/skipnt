@@ -1,0 +1,1 @@
+export { SalonesView } from './components/SalonesView.jsx'
