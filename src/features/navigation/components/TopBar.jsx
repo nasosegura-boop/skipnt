@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 
-export function TopBar({ role, darkMode, onRoleChange, onThemeChange }) {
+export function TopBar({ role, darkMode, onThemeChange }) {
   const [now, setNow] = useState(() => new Date())
   useEffect(() => {
     const timer = window.setInterval(() => setNow(new Date()), 1000)
@@ -9,10 +10,10 @@ export function TopBar({ role, darkMode, onRoleChange, onThemeChange }) {
 
   return (
     <header className="topbar">
-      <a className="brand-lockup" href="#" onClick={(event) => event.preventDefault()} aria-label="Control de Asistencia ESP32">
+      <Link className="brand-lockup" to={`/${role}`} aria-label="Control de Asistencia ESP32">
         <span className="brand-mark" aria-hidden="true">⌁</span>
         <span><strong>Control de Asistencia ESP32</strong><small>Sistema Biométrico IoT Escolar</small></span>
-      </a>
+      </Link>
       <div className="topbar-controls">
         <div className="system-clock">
           <span className="status-dot dot-good" />
@@ -23,10 +24,6 @@ export function TopBar({ role, darkMode, onRoleChange, onThemeChange }) {
           <span>{darkMode ? '☾' : '☼'}</span><span className="theme-label">Fondo claro / oscuro</span>
           <span className={`switch-track${darkMode ? ' switch-on' : ''}`}><i /></span>
         </button>
-        <div className="role-switch" aria-label="Seleccionar vista">
-          <button type="button" className={role === 'docente' ? 'selected' : ''} onClick={() => onRoleChange('docente')}>Docente</button>
-          <button type="button" className={role === 'admin' ? 'selected' : ''} onClick={() => onRoleChange('admin')}>Administrador</button>
-        </div>
       </div>
     </header>
   )

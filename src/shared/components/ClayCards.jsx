@@ -17,13 +17,20 @@ export function MetricClayCard({ title, value, note, status = 'good', icon }) {
   )
 }
 
-export function EntityClayCard({ title, subtitle, metaItems = [], statusBadge, selected = false, onSelect }) {
-  const Tag = onSelect ? 'button' : 'article'
+export function EntityClayCard({ title, subtitle, metaItems = [], statusBadge, selected = false, onSelect, actionLabel, onAction }) {
+  const Tag = onSelect ? 'div' : 'article'
   return (
     <Tag
-      type={onSelect ? 'button' : undefined}
       className={`clay-card entity-card${selected ? ' entity-selected' : ''}${onSelect ? ' entity-clickable' : ''}`}
       onClick={onSelect}
+      role={onSelect ? 'button' : undefined}
+      tabIndex={onSelect ? 0 : undefined}
+      onKeyDown={onSelect ? (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault()
+          onSelect()
+        }
+      } : undefined}
     >
       <div className="entity-heading">
         <div><h3>{title}</h3><p>{subtitle}</p></div>
@@ -32,6 +39,10 @@ export function EntityClayCard({ title, subtitle, metaItems = [], statusBadge, s
       <div className="entity-meta">
         {metaItems.map(([label, value]) => <div className="meta-row" key={label}><span>{label}</span><strong>{value}</strong></div>)}
       </div>
+      {actionLabel && <button type="button" className="group-today-button" onClick={(event) => {
+        event.stopPropagation()
+        onAction?.()
+      }}>{actionLabel}</button>}
     </Tag>
   )
 }
