@@ -435,6 +435,11 @@ button,
   font-weight: 500;
 }
 
+.node-events-status {
+  color: var(--muted);
+  font-size: 8px;
+}
+
 .node-row {
   display: flex;
   align-items: flex-start;
@@ -470,6 +475,22 @@ button,
 .node-info small {
   margin-top: 3px;
   color: var(--muted);
+  font-size: 8px;
+}
+
+.node-activity {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 6px;
+  padding-top: 5px;
+  border-top: 1px solid rgba(3, 37, 78, .12);
+  color: var(--text);
+  font-size: 8px;
+}
+
+.node-activity small {
+  margin-top: 0;
   font-size: 8px;
 }
 
@@ -1819,6 +1840,41 @@ button,
   color: var(--muted);
   font-size: 9px;
   line-height: 1.5;
+}
+
+.fingerprint-device {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+  color: #718094;
+  text-align: left;
+  font-size: 9px;
+}
+
+.fingerprint-device select {
+  width: 100%;
+  min-height: 34px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: #64758a;
+  background: var(--surface-inset);
+  font-size: 9px;
+}
+
+.fingerprint-message,
+.api-error {
+  width: 100%;
+  margin-top: 8px !important;
+  color: var(--teal-dark) !important;
+  font-size: 10px !important;
+  line-height: 1.45;
+}
+
+.api-error {
+  color: #a51d27 !important;
 }
 
 .fingerprint-illustration {

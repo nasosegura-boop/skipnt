@@ -1,0 +1,441 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\rinku\\source\\repos\\skipn\u0027t API\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{F1DCD9D1-FEBC-63AB-7091-41B1D3D1F39E}|skipnt API.csproj|c:\\users\\rinku\\source\\repos\\skipn\u0027t api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{F1DCD9D1-FEBC-63AB-7091-41B1D3D1F39E}|skipnt API.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F1DCD9D1-FEBC-63AB-7091-41B1D3D1F39E}|skipnt API.csproj|c:\\users\\rinku\\source\\repos\\skipn\u0027t api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F1DCD9D1-FEBC-63AB-7091-41B1D3D1F39E}|skipnt API.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F1DCD9D1-FEBC-63AB-7091-41B1D3D1F39E}|skipnt API.csproj|c:\\users\\rinku\\source\\repos\\skipn\u0027t api\\services\\mqttsubscriberservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F1DCD9D1-FEBC-63AB-7091-41B1D3D1F39E}|skipnt API.csproj|solutionrelative:services\\mqttsubscriberservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F1DCD9D1-FEBC-63AB-7091-41B1D3D1F39E}|skipnt API.csproj|c:\\users\\rinku\\source\\repos\\skipn\u0027t api\\services\\mqttbrokerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F1DCD9D1-FEBC-63AB-7091-41B1D3D1F39E}|skipnt API.csproj|solutionrelative:services\\mqttbrokerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F1DCD9D1-FEBC-63AB-7091-41B1D3D1F39E}|skipnt API.csproj|c:\\users\\rinku\\source\\repos\\skipn\u0027t api\\services\\attendanceservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F1DCD9D1-FEBC-63AB-7091-41B1D3D1F39E}|skipnt API.csproj|solutionrelative:services\\attendanceservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F1DCD9D1-FEBC-63AB-7091-41B1D3D1F39E}|skipnt API.csproj|c:\\users\\rinku\\source\\repos\\skipn\u0027t api\\models\\users.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F1DCD9D1-FEBC-63AB-7091-41B1D3D1F39E}|skipnt API.csproj|solutionrelative:models\\users.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F1DCD9D1-FEBC-63AB-7091-41B1D3D1F39E}|skipnt API.csproj|c:\\users\\rinku\\source\\repos\\skipn\u0027t api\\models\\persons.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F1DCD9D1-FEBC-63AB-7091-41B1D3D1F39E}|skipnt API.csproj|solutionrelative:models\\persons.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F1DCD9D1-FEBC-63AB-7091-41B1D3D1F39E}|skipnt API.csproj|c:\\users\\rinku\\source\\repos\\skipn\u0027t api\\models\\fingerprint.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F1DCD9D1-FEBC-63AB-7091-41B1D3D1F39E}|skipnt API.csproj|solutionrelative:models\\fingerprint.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F1DCD9D1-FEBC-63AB-7091-41B1D3D1F39E}|skipnt API.csproj|c:\\users\\rinku\\source\\repos\\skipn\u0027t api\\models\\device.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F1DCD9D1-FEBC-63AB-7091-41B1D3D1F39E}|skipnt API.csproj|solutionrelative:models\\device.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F1DCD9D1-FEBC-63AB-7091-41B1D3D1F39E}|skipnt API.csproj|c:\\users\\rinku\\source\\repos\\skipn\u0027t api\\models\\classes.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F1DCD9D1-FEBC-63AB-7091-41B1D3D1F39E}|skipnt API.csproj|solutionrelative:models\\classes.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F1DCD9D1-FEBC-63AB-7091-41B1D3D1F39E}|skipnt API.csproj|c:\\users\\rinku\\source\\repos\\skipn\u0027t api\\models\\attendance.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F1DCD9D1-FEBC-63AB-7091-41B1D3D1F39E}|skipnt API.csproj|solutionrelative:models\\attendance.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F1DCD9D1-FEBC-63AB-7091-41B1D3D1F39E}|skipnt API.csproj|c:\\users\\rinku\\source\\repos\\skipn\u0027t api\\controllers\\eventoscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F1DCD9D1-FEBC-63AB-7091-41B1D3D1F39E}|skipnt API.csproj|solutionrelative:controllers\\eventoscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F1DCD9D1-FEBC-63AB-7091-41B1D3D1F39E}|skipnt API.csproj|c:\\users\\rinku\\source\\repos\\skipn\u0027t api\\controllers\\attendancecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F1DCD9D1-FEBC-63AB-7091-41B1D3D1F39E}|skipnt API.csproj|solutionrelative:controllers\\attendancecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F1DCD9D1-FEBC-63AB-7091-41B1D3D1F39E}|skipnt API.csproj|c:\\users\\rinku\\source\\repos\\skipn\u0027t api\\controllers\\fingerprintscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F1DCD9D1-FEBC-63AB-7091-41B1D3D1F39E}|skipnt API.csproj|solutionrelative:controllers\\fingerprintscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F1DCD9D1-FEBC-63AB-7091-41B1D3D1F39E}|skipnt API.csproj|c:\\users\\rinku\\source\\repos\\skipn\u0027t api\\migrations\\20261124093035_inicial2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F1DCD9D1-FEBC-63AB-7091-41B1D3D1F39E}|skipnt API.csproj|solutionrelative:migrations\\20261124093035_inicial2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F1DCD9D1-FEBC-63AB-7091-41B1D3D1F39E}|skipnt API.csproj|c:\\users\\rinku\\source\\repos\\skipn\u0027t api\\controllers\\classescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F1DCD9D1-FEBC-63AB-7091-41B1D3D1F39E}|skipnt API.csproj|solutionrelative:controllers\\classescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F1DCD9D1-FEBC-63AB-7091-41B1D3D1F39E}|skipnt API.csproj|c:\\users\\rinku\\source\\repos\\skipn\u0027t api\\dtos\\dtosconversor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F1DCD9D1-FEBC-63AB-7091-41B1D3D1F39E}|skipnt API.csproj|solutionrelative:dtos\\dtosconversor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F1DCD9D1-FEBC-63AB-7091-41B1D3D1F39E}|skipnt API.csproj|c:\\users\\rinku\\source\\repos\\skipn\u0027t api\\dtos\\classesdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F1DCD9D1-FEBC-63AB-7091-41B1D3D1F39E}|skipnt API.csproj|solutionrelative:dtos\\classesdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F1DCD9D1-FEBC-63AB-7091-41B1D3D1F39E}|skipnt API.csproj|c:\\users\\rinku\\source\\repos\\skipn\u0027t api\\data\\skipntdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F1DCD9D1-FEBC-63AB-7091-41B1D3D1F39E}|skipnt API.csproj|solutionrelative:data\\skipntdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F1DCD9D1-FEBC-63AB-7091-41B1D3D1F39E}|skipnt API.csproj|c:\\users\\rinku\\source\\repos\\skipn\u0027t api\\dtos\\personsdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F1DCD9D1-FEBC-63AB-7091-41B1D3D1F39E}|skipnt API.csproj|solutionrelative:dtos\\personsdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F1DCD9D1-FEBC-63AB-7091-41B1D3D1F39E}|skipnt API.csproj|c:\\users\\rinku\\source\\repos\\skipn\u0027t api\\controllers\\personscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F1DCD9D1-FEBC-63AB-7091-41B1D3D1F39E}|skipnt API.csproj|solutionrelative:controllers\\personscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F1DCD9D1-FEBC-63AB-7091-41B1D3D1F39E}|skipnt API.csproj|c:\\users\\rinku\\source\\repos\\skipn\u0027t api\\controllers\\devicescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F1DCD9D1-FEBC-63AB-7091-41B1D3D1F39E}|skipnt API.csproj|solutionrelative:controllers\\devicescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F1DCD9D1-FEBC-63AB-7091-41B1D3D1F39E}|skipnt API.csproj|c:\\users\\rinku\\source\\repos\\skipn\u0027t api\\dtos\\devicedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F1DCD9D1-FEBC-63AB-7091-41B1D3D1F39E}|skipnt API.csproj|solutionrelative:dtos\\devicedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F1DCD9D1-FEBC-63AB-7091-41B1D3D1F39E}|skipnt API.csproj|c:\\users\\rinku\\source\\repos\\skipn\u0027t api\\skipnt api.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{F1DCD9D1-FEBC-63AB-7091-41B1D3D1F39E}|skipnt API.csproj|solutionrelative:skipnt api.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 9,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "FingerPrint.cs",
+              "DocumentMoniker": "C:\\Users\\rinku\\source\\repos\\skipn\u0027t API\\models\\FingerPrint.cs",
+              "RelativeDocumentMoniker": "models\\FingerPrint.cs",
+              "ToolTip": "C:\\Users\\rinku\\source\\repos\\skipn\u0027t API\\models\\FingerPrint.cs",
+              "RelativeToolTip": "models\\FingerPrint.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T22:33:08.091Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\rinku\\source\\repos\\skipn\u0027t API\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\rinku\\source\\repos\\skipn\u0027t API\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T03:37:28.272Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Classes.cs",
+              "DocumentMoniker": "C:\\Users\\rinku\\source\\repos\\skipn\u0027t API\\models\\Classes.cs",
+              "RelativeDocumentMoniker": "models\\Classes.cs",
+              "ToolTip": "C:\\Users\\rinku\\source\\repos\\skipn\u0027t API\\models\\Classes.cs",
+              "RelativeToolTip": "models\\Classes.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T04:13:37.717Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Device.cs",
+              "DocumentMoniker": "C:\\Users\\rinku\\source\\repos\\skipn\u0027t API\\models\\Device.cs",
+              "RelativeDocumentMoniker": "models\\Device.cs",
+              "ToolTip": "C:\\Users\\rinku\\source\\repos\\skipn\u0027t API\\models\\Device.cs",
+              "RelativeToolTip": "models\\Device.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAowA4AAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T04:13:36.958Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Persons.cs",
+              "DocumentMoniker": "C:\\Users\\rinku\\source\\repos\\skipn\u0027t API\\models\\Persons.cs",
+              "RelativeDocumentMoniker": "models\\Persons.cs",
+              "ToolTip": "C:\\Users\\rinku\\source\\repos\\skipn\u0027t API\\models\\Persons.cs",
+              "RelativeToolTip": "models\\Persons.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAYwBIAAAA6AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T04:31:00.065Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Users.cs",
+              "DocumentMoniker": "C:\\Users\\rinku\\source\\repos\\skipn\u0027t API\\models\\Users.cs",
+              "RelativeDocumentMoniker": "models\\Users.cs",
+              "ToolTip": "C:\\Users\\rinku\\source\\repos\\skipn\u0027t API\\models\\Users.cs",
+              "RelativeToolTip": "models\\Users.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T04:35:41.275Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "AttendanceService.cs",
+              "DocumentMoniker": "C:\\Users\\rinku\\source\\repos\\skipn\u0027t API\\Services\\AttendanceService.cs",
+              "RelativeDocumentMoniker": "Services\\AttendanceService.cs",
+              "ToolTip": "C:\\Users\\rinku\\source\\repos\\skipn\u0027t API\\Services\\AttendanceService.cs",
+              "RelativeToolTip": "Services\\AttendanceService.cs",
+              "ViewState": "AgIAACEAAAAAAAAAAAAIwDgAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T03:38:00.288Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "MqttBrokerService.cs",
+              "DocumentMoniker": "C:\\Users\\rinku\\source\\repos\\skipn\u0027t API\\Services\\MqttBrokerService.cs",
+              "RelativeDocumentMoniker": "Services\\MqttBrokerService.cs",
+              "ToolTip": "C:\\Users\\rinku\\source\\repos\\skipn\u0027t API\\Services\\MqttBrokerService.cs",
+              "RelativeToolTip": "Services\\MqttBrokerService.cs",
+              "ViewState": "AgIAAD4AAAAAAAAAAAAIwEkAAABdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T09:19:23.242Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "MqttSubscriberService.cs",
+              "DocumentMoniker": "C:\\Users\\rinku\\source\\repos\\skipn\u0027t API\\Services\\MqttSubscriberService.cs",
+              "RelativeDocumentMoniker": "Services\\MqttSubscriberService.cs",
+              "ToolTip": "C:\\Users\\rinku\\source\\repos\\skipn\u0027t API\\Services\\MqttSubscriberService.cs",
+              "RelativeToolTip": "Services\\MqttSubscriberService.cs",
+              "ViewState": "AgIAACcAAAAAAAAAAAAmwEEAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T05:04:09.797Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\rinku\\source\\repos\\skipn\u0027t API\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "C:\\Users\\rinku\\source\\repos\\skipn\u0027t API\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-11-24T09:03:24.096Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Attendance.cs",
+              "DocumentMoniker": "C:\\Users\\rinku\\source\\repos\\skipn\u0027t API\\models\\Attendance.cs",
+              "RelativeDocumentMoniker": "models\\Attendance.cs",
+              "ToolTip": "C:\\Users\\rinku\\source\\repos\\skipn\u0027t API\\models\\Attendance.cs",
+              "RelativeToolTip": "models\\Attendance.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T22:33:07.772Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "EventosController.cs",
+              "DocumentMoniker": "C:\\Users\\rinku\\source\\repos\\skipn\u0027t API\\Controllers\\EventosController.cs",
+              "RelativeDocumentMoniker": "Controllers\\EventosController.cs",
+              "ToolTip": "C:\\Users\\rinku\\source\\repos\\skipn\u0027t API\\Controllers\\EventosController.cs",
+              "RelativeToolTip": "Controllers\\EventosController.cs",
+              "ViewState": "AgIAABkAAAAAAAAAAAAIwCkAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T22:32:01.922Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "AttendanceController.cs",
+              "DocumentMoniker": "C:\\Users\\rinku\\source\\repos\\skipn\u0027t API\\Controllers\\AttendanceController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AttendanceController.cs",
+              "ToolTip": "C:\\Users\\rinku\\source\\repos\\skipn\u0027t API\\Controllers\\AttendanceController.cs",
+              "RelativeToolTip": "Controllers\\AttendanceController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T09:19:23.047Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "DevicesController.cs",
+              "DocumentMoniker": "C:\\Users\\rinku\\source\\repos\\skipn\u0027t API\\Controllers\\DevicesController.cs",
+              "RelativeDocumentMoniker": "Controllers\\DevicesController.cs",
+              "ToolTip": "C:\\Users\\rinku\\source\\repos\\skipn\u0027t API\\Controllers\\DevicesController.cs",
+              "RelativeToolTip": "Controllers\\DevicesController.cs",
+              "ViewState": "AgIAAD4AAAAAAAAAAAAuwCUAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T04:24:11.327Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "20261124093035_Inicial2.cs",
+              "DocumentMoniker": "C:\\Users\\rinku\\source\\repos\\skipn\u0027t API\\Migrations\\20261124093035_Inicial2.cs",
+              "RelativeDocumentMoniker": "Migrations\\20261124093035_Inicial2.cs",
+              "ToolTip": "C:\\Users\\rinku\\source\\repos\\skipn\u0027t API\\Migrations\\20261124093035_Inicial2.cs",
+              "RelativeToolTip": "Migrations\\20261124093035_Inicial2.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T09:30:35.217Z",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "FingerPrintsController.cs",
+              "DocumentMoniker": "C:\\Users\\rinku\\source\\repos\\skipn\u0027t API\\Controllers\\FingerPrintsController.cs",
+              "RelativeDocumentMoniker": "Controllers\\FingerPrintsController.cs",
+              "ToolTip": "C:\\Users\\rinku\\source\\repos\\skipn\u0027t API\\Controllers\\FingerPrintsController.cs",
+              "RelativeToolTip": "Controllers\\FingerPrintsController.cs",
+              "ViewState": "AgIAABoAAAAAAAAAAAAAACYAAABHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T16:27:49.469Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "SkipntDBContext.cs",
+              "DocumentMoniker": "C:\\Users\\rinku\\source\\repos\\skipn\u0027t API\\data\\SkipntDBContext.cs",
+              "RelativeDocumentMoniker": "data\\SkipntDBContext.cs",
+              "ToolTip": "C:\\Users\\rinku\\source\\repos\\skipn\u0027t API\\data\\SkipntDBContext.cs",
+              "RelativeToolTip": "data\\SkipntDBContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T09:25:27.239Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "ClassesDto.cs",
+              "DocumentMoniker": "C:\\Users\\rinku\\source\\repos\\skipn\u0027t API\\dtos\\ClassesDto.cs",
+              "RelativeDocumentMoniker": "dtos\\ClassesDto.cs",
+              "ToolTip": "C:\\Users\\rinku\\source\\repos\\skipn\u0027t API\\dtos\\ClassesDto.cs",
+              "RelativeToolTip": "dtos\\ClassesDto.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAwwCMAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T09:26:18.693Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "DTOSConversor.cs",
+              "DocumentMoniker": "C:\\Users\\rinku\\source\\repos\\skipn\u0027t API\\dtos\\DTOSConversor.cs",
+              "RelativeDocumentMoniker": "dtos\\DTOSConversor.cs",
+              "ToolTip": "C:\\Users\\rinku\\source\\repos\\skipn\u0027t API\\dtos\\DTOSConversor.cs",
+              "RelativeToolTip": "dtos\\DTOSConversor.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB0AAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T09:27:54.468Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "ClassesController.cs",
+              "DocumentMoniker": "C:\\Users\\rinku\\source\\repos\\skipn\u0027t API\\Controllers\\ClassesController.cs",
+              "RelativeDocumentMoniker": "Controllers\\ClassesController.cs",
+              "ToolTip": "C:\\Users\\rinku\\source\\repos\\skipn\u0027t API\\Controllers\\ClassesController.cs",
+              "RelativeToolTip": "Controllers\\ClassesController.cs",
+              "ViewState": "AgIAAD4AAAAAAAAAAAAuwEEAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T09:29:04.009Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "PersonsDto.cs",
+              "DocumentMoniker": "C:\\Users\\rinku\\source\\repos\\skipn\u0027t API\\dtos\\PersonsDto.cs",
+              "RelativeDocumentMoniker": "dtos\\PersonsDto.cs",
+              "ToolTip": "C:\\Users\\rinku\\source\\repos\\skipn\u0027t API\\dtos\\PersonsDto.cs",
+              "RelativeToolTip": "dtos\\PersonsDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T04:38:48.382Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "PersonsController.cs",
+              "DocumentMoniker": "C:\\Users\\rinku\\source\\repos\\skipn\u0027t API\\Controllers\\PersonsController.cs",
+              "RelativeDocumentMoniker": "Controllers\\PersonsController.cs",
+              "ToolTip": "C:\\Users\\rinku\\source\\repos\\skipn\u0027t API\\Controllers\\PersonsController.cs",
+              "RelativeToolTip": "Controllers\\PersonsController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T04:35:49.54Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "skipnt API",
+              "DocumentMoniker": "C:\\Users\\rinku\\source\\repos\\skipn\u0027t API\\skipnt API.csproj",
+              "RelativeDocumentMoniker": "skipnt API.csproj",
+              "ToolTip": "C:\\Users\\rinku\\source\\repos\\skipn\u0027t API\\skipnt API.csproj",
+              "RelativeToolTip": "skipnt API.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-11-24T03:58:08.128Z",
+              "OwnerCaption": "skipnt API"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "DeviceDto.cs",
+              "DocumentMoniker": "C:\\Users\\rinku\\source\\repos\\skipn\u0027t API\\dtos\\DeviceDto.cs",
+              "RelativeDocumentMoniker": "dtos\\DeviceDto.cs",
+              "ToolTip": "C:\\Users\\rinku\\source\\repos\\skipn\u0027t API\\dtos\\DeviceDto.cs",
+              "RelativeToolTip": "dtos\\DeviceDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T04:11:46.614Z",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

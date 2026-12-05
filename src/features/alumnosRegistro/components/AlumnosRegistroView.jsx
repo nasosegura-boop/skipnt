@@ -1,95 +1,114 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { createColumnHelper } from '@tanstack/react-table'
-import { students } from '../../../shared/data/mockData.js'
+import { api } from '../../../shared/services/apiClient.js'
 import { ClayCard } from '../../../shared/components/ClayCards.jsx'
-import { StatusBadge } from '../../../shared/components/StatusBadge.jsx'
 import { TanStackTable } from '../../../shared/components/TanStackTable.jsx'
 import { FingerPrintCaptureCard } from './FingerPrintCaptureCard.jsx'
 import { Modal } from '../../../shared/components/Modal.jsx'
 
 const column = createColumnHelper()
-const studentColumns = [
-  column.display({ id: 'selection', header: 'Sel.', cell: () => <input type="radio" name="student" disabled aria-label="Seleccionar alumno" /> }),
-  column.accessor('control', { header: 'No. de control' }),
-  column.accessor('nombre', { header: 'Nombre completo', cell: (info) => `${info.getValue()} ${info.row.original.apellido}` }),
-  column.accessor('grupo', { header: 'Grado y grupo' }),
-  column.display({ id: 'access', header: 'Acceso puerta', cell: () => <StatusBadge status="En línea" label="Habilitado" /> }),
-]
+
+function mapPerson(person) {
+  return {
+    id: String(person.numControl),
+    control: String(person.numControl),
+    nombre: person.nombre,
+    apellido: [person.apellidoP, person.apellidoM].filter(Boolean).join(' '),
+    apellidoP: person.apellidoP,
+    apellidoM: person.apellidoM,
+    rolPersona: person.rolPersona,
+    grupo: '—',
+  }
+}
 
 function StudentDirectory() {
   const [search, setSearch] = useState('')
   const [selectedId, setSelectedId] = useState(null)
   const [action, setAction] = useState(null)
-  const [reason, setReason] = useState('')
   const [modifyDraft, setModifyDraft] = useState(null)
-  const [studentList, setStudentList] = useState(students)
-  const filtered = studentList.filter((student) => `${student.nombre} ${student.apellido} ${student.control} ${student.grupo}`.toLowerCase().includes(search.toLowerCase()))
+  const [studentList, setStudentList] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [saving, setSaving] = useState(false)
+  const [error, setError] = useState('')
+  const [actionError, setActionError] = useState('')
+
+  useEffect(() => {
+    api.getPersons().then((persons) => setStudentList(persons.filter((person) => person.rolPersona === 'Estudiante').map(mapPerson)))
+      .catch((requestError) => setError(requestError.message))
+      .finally(() => setLoading(false))
+  }, [])
+
+  const filtered = studentList.filter((student) => `${student.nombre} ${student.apellido} ${student.control}`.toLowerCase().includes(search.toLowerCase()))
   const selected = studentList.find((student) => student.id === selectedId)
   const directoryColumns = [
     column.display({ id: 'selection', header: 'Sel.', cell: ({ row }) => <input type="radio" name="student" checked={selectedId === row.original.id} onChange={() => setSelectedId(row.original.id)} aria-label={`Seleccionar ${row.original.nombre}`} /> }),
-    ...studentColumns.slice(1),
+    column.accessor('control', { header: 'No. de control' }),
+    column.accessor('nombre', { header: 'Nombre completo', cell: (info) => `${info.getValue()} ${info.row.original.apellido}` }),
+    column.accessor('grupo', { header: 'Grado y grupo' }),
+    column.accessor('rolPersona', { header: 'Tipo de persona' }),
   ]
 
-  function openAction(nextAction) {
-    if (nextAction === 'Modificar' && selected) {
-      setModifyDraft({
-        control: selected.control,
-        nombre: selected.nombre,
-        apellidos: selected.apellido,
-        grupo: selected.grupo,
-      })
-    }
-    setAction(nextAction)
+  function openModify() {
+    if (!selected) return
+    setModifyDraft({
+      nombre: selected.nombre,
+      apellidoP: selected.apellidoP,
+      apellidoM: selected.apellidoM,
+    })
+    setActionError('')
+    setAction('Modificar')
   }
 
-  function lookupModifyControl(control) {
-    const match = studentList.find((student) => student.control === control)
-    setModifyDraft(match ? {
-      control: match.control,
-      nombre: match.nombre,
-      apellidos: match.apellido,
-      grupo: match.grupo,
-    } : { control, nombre: '', apellidos: '', grupo: '' })
-  }
-
-  function performAction(event) {
+  async function performAction(event) {
     event.preventDefault()
     if (!selected) return
-    if (action === 'Eliminar') {
-      setStudentList((current) => current.filter((student) => student.id !== selected.id))
-    } else if (action === 'Modificar') {
-      const data = new FormData(event.currentTarget)
-      setStudentList((current) => current.map((student) => student.id === selected.id ? {
-        ...student,
-        control: data.get('control') || student.control,
-        nombre: data.get('nombre') || student.nombre,
-        apellido: data.get('apellidos') || student.apellido,
-        grupo: data.get('grupo') || student.grupo,
-      } : student))
+    setSaving(true)
+    setActionError('')
+    try {
+      if (action === 'Eliminar') {
+        await api.deletePerson(selected.control)
+        setStudentList((current) => current.filter((student) => student.id !== selected.id))
+      } else {
+        const updated = await api.updatePerson(selected.control, {
+          numControl: Number(selected.control),
+          nombre: modifyDraft.nombre.trim(),
+          apellidoP: modifyDraft.apellidoP.trim(),
+          apellidoM: modifyDraft.apellidoM.trim(),
+          rolPersona: selected.rolPersona,
+        })
+        if (updated) {
+          setStudentList((current) => current.map((student) => student.id === selected.id ? mapPerson(updated) : student))
+        } else {
+          const refreshed = mapPerson(await api.getPerson(selected.control))
+          setStudentList((current) => current.map((student) => student.id === selected.id ? refreshed : student))
+        }
+      }
+      setAction(null)
+      setSelectedId(null)
+    } catch (requestError) {
+      setActionError(requestError.message)
+    } finally {
+      setSaving(false)
     }
-    setAction(null)
-    setReason('')
-    setSelectedId(null)
   }
 
   return (
     <ClayCard className="directory-card">
-      <div className="section-heading"><div><span className="section-eyebrow">PADRÓN ESTUDIANTIL</span><h2>Administración de alumnos</h2><p>Consulta del registro escolar · Datos de muestra</p></div><span className="count-chip">{studentList.length} registros</span></div>
-      <div className="directory-toolbar"><input aria-label="Buscar alumno" placeholder="Buscar por nombre, apellido, control o grupo..." value={search} onChange={(event) => setSearch(event.target.value)} /><div className="student-actions"><button type="button" className="button-primary" disabled={!selected} onClick={() => openAction('Modificar')}>Modificar</button><button type="button" className="button-warning" disabled={!selected} onClick={() => openAction('Restringir')}>Restringir</button><button type="button" className="button-danger" disabled={!selected} onClick={() => openAction('Eliminar')}>Eliminar</button></div></div>
-      <TanStackTable data={filtered} columns={directoryColumns} />
-      <Modal open={Boolean(action)} onClose={() => setAction(null)} eyebrow="OPERACIÓN ADMINISTRATIVA" title={`${action ?? ''} alumno`}
-        footer={<><button type="button" className="button-outline" onClick={() => setAction(null)}>Cancelar</button><button type="submit" form="student-action-form" className={action === 'Eliminar' ? 'button-danger' : 'button-primary'}>{action === 'Modificar' ? 'Guardar cambios' : action === 'Restringir' ? 'Confirmar restricción' : 'Confirmar eliminación'}</button></>}>
+      <div className="section-heading"><div><span className="section-eyebrow">PADRÓN ESTUDIANTIL</span><h2>Administración de alumnos</h2><p>Personas consultadas desde la API.</p></div><span className="count-chip">{studentList.length} registros</span></div>
+      {error && <p className="api-error" role="alert">{error}</p>}
+      <div className="directory-toolbar"><input aria-label="Buscar alumno" placeholder="Buscar por nombre, apellido o control..." value={search} onChange={(event) => setSearch(event.target.value)} /><div className="student-actions"><button type="button" className="button-primary" disabled={!selected} onClick={openModify}>Modificar</button><button type="button" className="button-danger" disabled={!selected} onClick={() => { setActionError(''); setAction('Eliminar') }}>Eliminar</button></div></div>
+      {loading ? <p role="status">Cargando personas desde la API…</p> : <TanStackTable data={filtered} columns={directoryColumns} emptyMessage="No hay personas que coincidan con la búsqueda." />}
+      <Modal open={Boolean(action)} onClose={() => !saving && setAction(null)} eyebrow="OPERACIÓN ADMINISTRATIVA" title={`${action ?? ''} alumno`}
+        footer={<><button type="button" className="button-outline" disabled={saving} onClick={() => setAction(null)}>Cancelar</button><button type="submit" form="student-action-form" className={action === 'Eliminar' ? 'button-danger' : 'button-primary'} disabled={saving}>{saving ? 'Guardando…' : action === 'Modificar' ? 'Guardar cambios' : 'Confirmar eliminación'}</button></>}>
         {selected && <form id="student-action-form" className="modal-form" onSubmit={performAction}>
           {action === 'Modificar' ? <>
-            <label className="control-highlight">Número de control<input name="control" value={modifyDraft?.control ?? ''} onChange={(event) => lookupModifyControl(event.target.value)} /></label>
-            <label>Nombre<input name="nombre" value={modifyDraft?.nombre ?? ''} onChange={(event) => setModifyDraft({ ...modifyDraft, nombre: event.target.value })} /></label>
-            <label>Apellidos<input name="apellidos" value={modifyDraft?.apellidos ?? ''} onChange={(event) => setModifyDraft({ ...modifyDraft, apellidos: event.target.value })} /></label>
-            <label>Grado y grupo<input name="semestre" value={modifyDraft?.grupo ?? ''} onChange={(event) => setModifyDraft({ ...modifyDraft, grupo: event.target.value })} /></label>
-            <div className="fingerprint-modal-grid"><FingerPrintCaptureCard initialProgress={2} title="Huellas del alumno" /></div>
-          </> : <>
-            <p>{action === 'Eliminar' ? `¿Eliminar definitivamente el registro de ${selected.nombre} ${selected.apellido}?` : `Captura el motivo para restringir el acceso de ${selected.nombre} ${selected.apellido}.`}</p>
-            {action === 'Restringir' && <label>Motivo<textarea required value={reason} onChange={(event) => setReason(event.target.value)} /></label>}
-          </>}
+            <label>Número de control<input value={selected.control} readOnly /></label>
+            <label>Nombre<input required value={modifyDraft?.nombre ?? ''} onChange={(event) => setModifyDraft({ ...modifyDraft, nombre: event.target.value })} /></label>
+            <label>Apellido paterno<input required value={modifyDraft?.apellidoP ?? ''} onChange={(event) => setModifyDraft({ ...modifyDraft, apellidoP: event.target.value })} /></label>
+            <label>Apellido materno<input value={modifyDraft?.apellidoM ?? ''} onChange={(event) => setModifyDraft({ ...modifyDraft, apellidoM: event.target.value })} /></label>
+            <div className="fingerprint-modal-grid"><FingerPrintCaptureCard numControl={selected.control} title="Huellas del alumno" /></div>
+          </> : <p>¿Eliminar el registro de {selected.nombre} {selected.apellido}? La API rechazará la operación si existen datos relacionados.</p>}
+          {actionError && <p className="api-error" role="alert">{actionError}</p>}
         </form>}
       </Modal>
     </ClayCard>
@@ -97,44 +116,100 @@ function StudentDirectory() {
 }
 
 function StudentRegistration() {
-  const [saved, setSaved] = useState(false)
-  const [form, setForm] = useState({ nombre: '', apellidos: '', control: '', grupo: '' })
-  const [foundStudent, setFoundStudent] = useState(false)
-  function lookupControl(control) {
-    const match = students.find((student) => student.control === control)
-    setFoundStudent(Boolean(match))
-    setSaved(false)
-    setForm(match ? {
-      nombre: match.nombre,
-      apellidos: match.apellido,
-      control: match.control,
-      grupo: match.grupo,
-    } : { nombre: '', apellidos: '', control, grupo: '' })
+  const [form, setForm] = useState({ nombre: '', apellidoP: '', apellidoM: '', control: '' })
+  const [lookupState, setLookupState] = useState('idle')
+  const [savedControl, setSavedControl] = useState('')
+  const [saving, setSaving] = useState(false)
+  const [message, setMessage] = useState('')
+  const [error, setError] = useState('')
+
+  async function lookupControl() {
+    if (!/^\d+$/.test(form.control)) return
+    setLookupState('loading')
+    setError('')
+    try {
+      const person = await api.getPerson(form.control)
+      setForm({
+        control: String(person.numControl),
+        nombre: person.nombre,
+        apellidoP: person.apellidoP,
+        apellidoM: person.apellidoM,
+      })
+      setLookupState('found')
+      setSavedControl('')
+    } catch (requestError) {
+      if (requestError.status === 404) {
+        setForm((current) => ({ ...current, nombre: '', apellidoP: '', apellidoM: '' }))
+        setLookupState('new')
+        return
+      }
+      setLookupState('idle')
+      setError(requestError.message)
+    }
   }
-  function saveStudent(event) {
+
+  async function saveStudent(event) {
     event.preventDefault()
-    setSaved(true)
+    const numControl = Number(form.control)
+    if (!Number.isSafeInteger(numControl) || numControl < 1) {
+      setError('El número de control debe ser un entero positivo.')
+      return
+    }
+
+    setSaving(true)
+    setError('')
+    setMessage('')
+    const person = {
+      numControl,
+      nombre: form.nombre.trim(),
+      apellidoP: form.apellidoP.trim(),
+      apellidoM: form.apellidoM.trim(),
+      rolPersona: 'Estudiante',
+    }
+    try {
+      if (lookupState === 'found') {
+        await api.updatePerson(numControl, person)
+        setMessage('Datos del alumno actualizados.')
+      } else {
+        await api.createPerson(person)
+        setMessage('Alumno guardado en la base de datos.')
+      }
+      setLookupState('found')
+      setSavedControl(String(numControl))
+    } catch (requestError) {
+      setError(requestError.message)
+    } finally {
+      setSaving(false)
+    }
   }
+
+  function updateField(field, value) {
+    setForm((current) => ({ ...current, [field]: value }))
+    setSavedControl('')
+    setMessage('')
+    if (field === 'control') setLookupState('idle')
+  }
+
   return (
     <div className="view-stack">
-      <div className="page-heading"><div><span className="section-eyebrow">PADRÓN ESTUDIANTIL</span><h1>Registro del alumno</h1><p>Vista previa del formulario académico y módulo biométrico.</p></div><span className="count-chip">Alta de alumno</span></div>
+      <div className="page-heading"><div><span className="section-eyebrow">PADRÓN ESTUDIANTIL</span><h1>Registro del alumno</h1><p>Guarda los datos en SQL Server y solicita el enrolamiento al ESP32.</p></div><span className="count-chip">Alta de alumno</span></div>
       <div className="registration-layout">
         <ClayCard className="student-form-card">
           <div className="section-heading"><div><h2>Datos académicos</h2><p>Información general del estudiante</p></div><span className="form-step">01 <span>/ 02</span></span></div>
           <form id="student-registration-form" className="form-grid" onSubmit={saveStudent}>
-            <label className="control-highlight">Número de control<input required value={form.control} onChange={(event) => lookupControl(event.target.value)} placeholder="Ej. 21430099" />{foundStudent && <small className="control-found">Alumno encontrado · Datos cargados automáticamente</small>}</label>
-            <div className="student-info-label"><span>Nombre(s) del alumno</span><strong>{foundStudent ? form.nombre : '—'}</strong></div>
-            <div className="student-info-label"><span>Apellidos del alumno</span><strong>{foundStudent ? form.apellidos : '—'}</strong></div>
-            <div className="student-info-label"><span>Semestre</span><strong>{foundStudent ? form.grupo : '—'}</strong></div>
+            <label className="control-highlight">Número de control<input required inputMode="numeric" pattern="[0-9]+" value={form.control} onChange={(event) => updateField('control', event.target.value)} onBlur={lookupControl} placeholder="Ej. 21430099" />{lookupState === 'found' && <small className="control-found">Alumno encontrado · Datos cargados desde la API</small>}{lookupState === 'new' && <small>Control disponible para registrar</small>}</label>
+            <label>Nombre(s)<input required value={form.nombre} onChange={(event) => updateField('nombre', event.target.value)} /></label>
+            <label>Apellido paterno<input required value={form.apellidoP} onChange={(event) => updateField('apellidoP', event.target.value)} /></label>
+            <label>Apellido materno<input value={form.apellidoM} onChange={(event) => updateField('apellidoM', event.target.value)} /></label>
           </form>
-          <div className="form-footer"><span>{saved ? 'Registro preparado correctamente.' : 'Completa los datos académicos y personales.'}</span><button type="submit" form="student-registration-form" className="button-primary">{saved ? 'Registro guardado' : 'Guardar registro'}</button></div>
+          <div className="form-footer"><span role={error ? 'alert' : 'status'}>{error || message || (lookupState === 'loading' ? 'Buscando número de control…' : 'Completa los datos y guárdalos para habilitar el enrolamiento.')}</span><button type="submit" form="student-registration-form" className="button-primary" disabled={saving || lookupState === 'loading'}>{saving ? 'Guardando…' : lookupState === 'loading' ? 'Buscando…' : lookupState === 'found' ? 'Actualizar alumno' : 'Guardar alumno'}</button></div>
         </ClayCard>
-        <FingerPrintCaptureCard />
+        <FingerPrintCaptureCard numControl={savedControl} enabled={Boolean(savedControl)} />
       </div>
     </div>
   )
 }
 
 export function AlumnosRegistroView({ mode = 'directory' }) {
-  return mode === 'register' ? <StudentRegistration /> : <div className="view-stack"><div className="page-heading"><div><span className="section-eyebrow">ADMINISTRACIÓN ESCOLAR</span><h1>Alumnos</h1><p>Directorio académico y estado de acceso.</p></div></div><StudentDirectory /></div>
+  return mode === 'register' ? <StudentRegistration /> : <div className="view-stack"><div className="page-heading"><div><span className="section-eyebrow">ADMINISTRACIÓN ESCOLAR</span><h1>Alumnos</h1><p>Directorio académico obtenido desde la API.</p></div></div><StudentDirectory /></div>
 }

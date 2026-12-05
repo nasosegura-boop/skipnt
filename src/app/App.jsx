@@ -23,7 +23,7 @@ function ProfileLayout({ role, darkMode, onThemeChange }) {
             <Outlet />
             <p className="prototype-note">
               <span className="status-dot dot-warning" />
-              Prototipo visual · Información de ejemplo, sin conexión a dispositivos ni almacenamiento
+              Directorio, asistencia reciente y huellas conectan con la API · otras vistas conservan datos de muestra
             </p>
           </main>
         </div>
@@ -34,6 +34,7 @@ function ProfileLayout({ role, darkMode, onThemeChange }) {
 
 export default function App() {
   const [darkMode, setDarkMode] = useState(false)
+
   const onThemeChange = () => setDarkMode((current) => !current)
 
   return (

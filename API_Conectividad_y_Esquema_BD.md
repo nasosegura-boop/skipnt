@@ -1,35 +1,80 @@
 # Conectividad con la API y esquema de base de datos
 
-## Propósito y alcance
+## Propósito y estado
 
-Este documento define una propuesta para conectar Skipn't con un backend y una base de datos. Se deriva de las funciones visibles del prototipo: acceso por perfil, alumnos, docentes, grupos, horarios, asistencia, excepciones, aulas, dispositivos ESP32, calendario y registro biométrico.
+Este documento separa lo que ya está conectado de las propuestas pendientes de Skipn't. El backend actual es ASP.NET Core con Entity Framework Core y SQL Server. La aplicación React usa la API para el directorio de personas, huellas, asistencia reciente y dispositivos; otras vistas todavía contienen datos de muestra. El panel de eventos ESP32 se sirve directamente desde la API. El inicio de sesión de la web no constituye autenticación real.
 
-Actualmente la aplicación usa datos de muestra en `src/shared/data/mockData.js`. El inicio de sesión y las modificaciones de la interfaz todavía no constituyen autenticación ni persistencia real. Los endpoints y el esquema descritos aquí son una propuesta de implementación, no servicios ya disponibles.
+El esquema PostgreSQL descrito al final es una propuesta futura; no corresponde a las migraciones actuales de SQL Server. Para conocer las entidades que realmente persiste la API, consulta la sección [Esquema actual de SQL Server](#esquema-actual-de-sql-server).
 
-## Arquitectura recomendada
+## Arquitectura implementada
 
 ```text
-Aplicación React
-    │ HTTPS / JSON
-    ▼
-API backend ───────── Base de datos relacional (PostgreSQL recomendado)
-    ▲
-    │ eventos validados
-Broker MQTT ── ESP32
+Aplicación React ── REST / JSON ──► API ASP.NET Core ──► SQL Server
+                                         ▲
+                                         │ MQTT / 1883
+                                         │
+                                      ESP32
+                                         │
+Panel HTML servido por la API ◄── SSE /api/v1/eventos
 ```
 
-- El frontend consume la API REST sobre HTTPS. La API autentica, autoriza, valida y persiste las operaciones.
-- El broker MQTT y sus credenciales se mantienen del lado del servidor. No incluir secretos de MQTT en el bundle web.
-- El backend recibe y valida los mensajes ESP32, registra eventos y los publica a la interfaz mediante WebSocket seguro (WSS) o Server-Sent Events.
-- El frontend debe reemplazar gradualmente los fixtures por servicios; los componentes no deben conectarse directamente a la base de datos ni al broker.
+- En desarrollo, la API HTTP usa `http://localhost:5263`; el perfil HTTPS también está configurado. El frontend React usa `VITE_API_BASE_URL`, cuyo valor predeterminado es `http://localhost:5263/api/v1`.
+- El broker MQTT corre en el proceso de la API y escucha en el puerto `1883`. El ESP32 se conecta a la dirección LAN del equipo que ejecuta la API; `localhost` no es válido desde el dispositivo.
+- El panel de telemetría es una página HTML servida en `GET /api/v1/eventos/prueba`. Recibe eventos en vivo mediante `GET /api/v1/eventos` (Server-Sent Events, SSE).
+- El navegador no se conecta directamente al broker MQTT ni a SQL Server. Las credenciales y cadenas de conexión permanecen en el backend/firmware local y no se copian al bundle de React.
+- En desarrollo, CORS permite `http://localhost:5173`. Ajusta `Cors:AllowedOrigins` al desplegar.
 
-## Convenciones de la API
+## Telemetría implementada con `Conexion_Api.ino`
 
-- Prefijo: `/api/v1`.
-- Formato: JSON UTF-8; fechas en ISO 8601 (`YYYY-MM-DD`) y timestamps en UTC (`...Z`). La zona horaria escolar se configura en el backend.
-- Identificadores: UUID en recursos persistentes; `numero_control` es identificador de negocio único del alumno.
-- Listados: `page` y `pageSize`; filtros explícitos por query string; límites máximos definidos por el servidor.
-- Escrituras: validación en backend, transacciones para operaciones relacionadas y claves de idempotencia para eventos de asistencia/reintentos de dispositivos.
+El firmware considerado para la integración web es [`ESP32code/Conexion_Api.ino`](./ESP32code/Conexion_Api.ino). Actualmente publica estos temas:
+
+| Tema MQTT | Frecuencia/condición | Payload | Uso en la web |
+|---|---|---|---|
+| `skipnt/heartbeat/{espId}` | Cada 5 segundos | Texto `ok` | Estado de conectividad del ESP32. |
+| `skipnt/touch/{espId}` | Cuando cambia el estado táctil | `{"tocado":true}` o `{"tocado":false}` | Estado actual del pin táctil y hora de la última presión. |
+
+El firmware detecta el panel táctil con `touchRead(4) < 50` y cambia la salida local del pin 2. Publica el tópico táctil solo cuando cambia el estado; al presionar envía `true` y al liberar envía `false`. El identificador predeterminado del firmware es `3`. No se documentan aquí SSID, contraseñas ni otros valores de red: deben mantenerse como configuración local.
+
+El broker valida que el cliente tenga ID `esp-{espId}`, la contraseña configurada en la API y un dispositivo con ese `EspID` registrado en SQL Server. Solo acepta los temas con formato `skipnt/{tipo}/{espId}` y tipos `asistencia`, `heartbeat`, `huella`, `touch`, `distancia` o `cerradura`. El firmware de esta integración usa únicamente `heartbeat` y `touch`; `distancia` no se muestra ni se transmite por SSE.
+
+### Flujo del evento táctil y su hora
+
+1. El firmware publica un mensaje JSON cuando cambia el estado del pin táctil.
+2. `MqttBrokerService` valida el cliente y el tema, actualiza la última actividad del dispositivo y publica los eventos de `touch`, `heartbeat` y `cerradura` al `EventosHub`.
+3. `EventosHub` transmite cada evento a los clientes conectados a `/api/v1/eventos` en formato SSE. El mensaje contiene `topic`, `datos` y `hora` UTC de recepción en el servidor.
+4. La página `/api/v1/eventos/prueba` interpreta `datos.tocado`, muestra `Pin tocado`/`Pin sin tocar` y conserva la hora de la última transición a `true`. El evento de liberación no reemplaza la hora de presión.
+5. La hora mostrada es la de recepción del mensaje por la API, presentada en la zona horaria del navegador; el firmware no envía una marca de tiempo propia.
+
+Ejemplo de evento SSE enviado por la API:
+
+```text
+data: {"topic":"skipnt/touch/3","datos":"{\"tocado\":true}","hora":"2026-12-05T23:25:00Z"}
+```
+
+`datos` es una cadena que contiene el JSON original del dispositivo; el cliente web la interpreta antes de leer `tocado`.
+
+SSE es un flujo en vivo sin historial ni reproducción de eventos previos. La actividad táctil no se persiste en la base de datos; si el panel se abre después de una presión, la hora anterior no se recupera.
+
+### Panel de estado ESP32
+
+La página en `http://localhost:5263/api/v1/eventos/prueba` presenta:
+
+- Estado y hora local de la última presión táctil.
+- Conectividad consultando `GET /api/v1/devices` cada 5 segundos y, cuando llega, el heartbeat por SSE.
+- Identificación del salón a partir del dispositivo y de `GET /api/v1/classes`.
+- Estado de bloqueo configurado en la clase. Esto representa la configuración de acceso, no el estado eléctrico de una cerradura.
+- Una tarjeta de distancia como marcador visual (`-- mm`); actualmente no lee ni procesa mediciones.
+
+`Conexion_Api.ino` no publica mediciones de distancia ni estado de cerradura. Aunque el broker permite un tema `cerradura` para otras integraciones, el firmware indicado no lo emite. El panel solo podrá mostrar un estado físico de cerradura si un dispositivo lo publica.
+
+El backend considera `Activo` un dispositivo si recibió actividad válida en los últimos 5 segundos; si no, `GET /api/v1/devices` lo devuelve como `Apagado`. El panel consulta el endpoint cada 5 segundos, por lo que puede tardar hasta aproximadamente 10 segundos en reflejar la desconexión. Como el firmware envía heartbeat cada 5 segundos, este umbral estricto puede mostrar desconexiones breves si hay jitter en la red o en el envío.
+
+## Convenciones recomendadas y diferencias actuales
+
+- La API actual usa el prefijo `/api/v1` y JSON UTF-8.
+- La API actual usa `int` para `NumControl`, `EspID` e identificadores de varias entidades; `Clave` es una clave textual de clase. El uso generalizado de UUID que aparece en el esquema propuesto no describe el modelo actual.
+- Fechas y horas se serializan desde `DateOnly`, `TimeOnly` y `DateTime` de .NET. Los eventos SSE llevan la hora UTC generada por el backend.
+- La paginación con `page`/`pageSize`, la idempotencia general y la forma uniforme de error siguiente son objetivos de diseño; no forman parte de todos los endpoints actuales.
 - Errores con forma estable:
 
 ```json
@@ -44,7 +89,46 @@ Broker MQTT ── ESP32
 
 La interfaz debe distinguir errores de validación, permisos, sesión expirada, conflictos y fallos de red; no debe mostrar una operación como guardada cuando la API la rechazó.
 
-## Autenticación y autorización
+## Integración disponible: personas, accesos y huellas
+
+La API actual escucha en `http://localhost:5263` en el perfil `http`. El frontend usa `VITE_API_BASE_URL` si está definida; de lo contrario, consulta `http://localhost:5263/api/v1`. Para el servidor Vite local, `Program.cs` permite `http://localhost:5173` en desarrollo. Configura `Cors:AllowedOrigins` en la API para otros orígenes; CORS no reemplaza autenticación.
+
+Rutas disponibles para el flujo conectado:
+
+| Método y ruta | Uso |
+|---|---|
+| `GET /api/v1/persons` | Consultar el directorio desde SQL Server. |
+| `GET /api/v1/persons/{numControl}` | Buscar un alumno por número de control. |
+| `POST /api/v1/persons` | Crear una persona con `rolPersona: "Estudiante"`. |
+| `PUT /api/v1/persons/{numControl}` | Actualizar sus datos. |
+| `DELETE /api/v1/persons/{numControl}` | Eliminarla; SQL Server puede rechazarlo si existen relaciones. |
+| `GET /api/v1/users` y `GET /api/v1/users/{id}` | Consultar usuarios (DTO sin contraseña). |
+| `POST /api/v1/users` | Crear usuario y guardar la contraseña con `PasswordHasher`. |
+| `PUT /api/v1/users/{id}` y `DELETE /api/v1/users/{id}` | Actualizar o eliminar usuarios. |
+| `GET /api/v1/classes` y `GET /api/v1/classes/{clave}` | Consultar clases y su salón, horario, dispositivo y bloqueo configurado. |
+| `POST /api/v1/classes`, `PUT /api/v1/classes/{clave}`, `DELETE /api/v1/classes/{clave}` | Crear, actualizar o eliminar clases. |
+| `GET /api/v1/devices` y `GET /api/v1/devices/{id}` | Consultar dispositivos y su última actividad. |
+| `POST /api/v1/devices`, `PUT /api/v1/devices/{id}`, `DELETE /api/v1/devices/{id}` | Crear, actualizar ubicación o eliminar dispositivos. |
+| `POST /api/v1/devices/{id}/heartbeat` | Actualizar manualmente la última actividad de un dispositivo. |
+| `GET /api/v1/fingerprints/persona/{numControl}` | Consultar referencias/slots de huella (sin descargar imágenes biométricas). |
+| `GET /api/v1/fingerprints/{id}`, `POST /api/v1/fingerprints`, `PUT /api/v1/fingerprints/{id}`, `DELETE /api/v1/fingerprints/{id}` | Consultar y administrar registros/referencias de huellas. |
+| `POST /api/v1/fingerprints/enrolar/{espId}/{numControl}` | Enviar una solicitud de enrolamiento al dispositivo por MQTT; responde `202 Accepted`. |
+| `GET /api/v1/attendance`, `GET /api/v1/attendance?fecha=YYYY-MM-DD` | Consultar hasta 100 asistencias recientes, opcionalmente filtradas por fecha. |
+| `GET /api/v1/attendance/persona/{numControl}` | Consultar asistencias de una persona. |
+| `GET /api/v1/attendance/clase/{clave}?fecha=YYYY-MM-DD` | Consultar asistencias de una clase, opcionalmente por fecha. |
+| `POST /api/v1/attendance/registrar` | Procesar un acceso recibido por HTTP usando `espID` y `huellaDact`. |
+| `GET /api/v1/eventos` | Abrir el flujo SSE de eventos `touch`, `heartbeat` y `cerradura`. |
+| `GET /api/v1/eventos/prueba` | Abrir el panel HTML de estado del ESP32. |
+
+El endpoint de enrolamiento no confirma por sí solo que la huella se haya guardado. La API publica un comando JSON en `skipnt/comando/{espId}` y responde `202 Accepted`; la interfaz puede consultar después las huellas asociadas a la persona. El backend espera que el firmware publique la confirmación en `skipnt/huella/{espId}` con `numControl` y `huellaDact`. La asistencia se registra por MQTT en `skipnt/asistencia/{espId}` o mediante `POST /api/v1/attendance/registrar`.
+
+El contrato de personas/huellas/asistencia del backend es independiente del firmware sencillo [`Conexion_Api.ino`](./ESP32code/Conexion_Api.ino): ese sketch actualmente publica solo `touch` y `heartbeat`, y no implementa enrolamiento biométrico ni asistencia por huella. Para usar esas funciones se necesita un firmware que implemente sus mensajes MQTT. El ESP32 debe conectarse con client ID y usuario `esp-{espId}` y la clave MQTT configurada en la API. Mantén las credenciales solo en la configuración local, nunca en documentación pública ni en el frontend.
+
+La tabla actual conserva el slot del sensor, no una imagen de huella. Protege el acceso a la API y a SQL Server, limita el uso a personal autorizado y define consentimiento/retención institucional antes de registrar biométricos reales. La API aún no implementa autenticación.
+
+## Autenticación y autorización (pendiente)
+
+La API actual no implementa inicio de sesión ni autorización por rol. El CRUD de `/api/v1/users` no equivale a autenticar un usuario web.
 
 ### Inicio y cierre de sesión
 
@@ -104,13 +188,13 @@ El backend debe verificar permisos en cada endpoint; ocultar botones o rutas en 
 
 Las rutas para altas o cambios deben recibir los campos necesarios, validar referencias y responder con el recurso persistido. La exportación de listas puede implementarse en el frontend a partir de una consulta paginada o mediante un endpoint de descarga autorizado.
 
-## Integración de ESP32 y asistencia
+## Recomendaciones futuras de integración ESP32 y asistencia
 
-- Usar tópicos versionados y aislados por dispositivo, por ejemplo `escuela/v1/devices/{deviceId}/status` y `escuela/v1/devices/{deviceId}/events`.
+- La implementación MQTT actual usa `skipnt/{tipo}/{espId}`. Para una evolución del contrato, considerar versionar los tópicos y mantenerlos aislados por dispositivo.
 - Cada evento debe incluir como mínimo `eventId`, `deviceId`, `occurredAt`, tipo de evento y una referencia de alumno no sensible (por ejemplo, número de control o identificador interno); no enviar nombres innecesarios.
-- Validar identidad del dispositivo, esquema, hora, aula asignada y duplicados antes de aceptar un evento.
-- El backend convierte los eventos aceptados en registros de asistencia y publica cambios a los clientes autorizados.
-- Persistir última comunicación, estado, batería y versión de firmware. Definir un umbral de expiración para mostrar un dispositivo como desconectado o con información vencida.
+- El broker ya valida credenciales, formato del `ClientId`, ID registrado y tipos de tópico permitidos. Aún se recomienda validar esquemas y duplicados por evento.
+- El backend ya actualiza la última actividad y el estado del dispositivo, y registra asistencia válida. Se recomienda agregar historial duradero/idempotencia de eventos y telemetría de batería/versión de firmware.
+- La interfaz actual usa un umbral de inactividad de 5 segundos y actualiza el estado cada 5 segundos; este valor debe mantenerse coherente con la frecuencia de heartbeat configurada en firmware.
 - Evitar que mensajes del dispositivo puedan modificar roles, horarios o políticas administrativas.
 
 ## Correspondencia con las vistas
@@ -125,18 +209,36 @@ Las rutas para altas o cambios deben recibir los campos necesarios, validar refe
 | Directorio de docentes | Docentes, usuarios y asignaciones a grupos. |
 | Alumnos | Ficha, número de control, inscripción, estado y enrolamiento biométrico. |
 | Aulas y accesos | Aulas, dispositivos asignados, estado y bitácora de eventos. |
-| Resumen ESP32 | Telemetría reciente recibida desde el backend. |
+| Panel de estado ESP32 (`/api/v1/eventos/prueba`) | Página actual con estado táctil, hora de última presión, conectividad, salón y bloqueo configurado; distancia permanece como marcador vacío. |
+| SSE (`/api/v1/eventos`) | Eventos `touch`, `heartbeat` y `cerradura` en vivo; no conserva historial. |
 
 ## Configuración e implementación en el frontend
 
-1. Definir y desplegar el contrato de API y su esquema OpenAPI antes de conectar todas las vistas.
-2. Crear un cliente HTTP compartido (por ejemplo, `src/shared/services/apiClient.js`) que use `VITE_API_BASE_URL`, maneje sesión, cancelación de solicitudes y errores explícitos.
-3. Crear servicios por dominio (`auth`, `students`, `groups`, `attendance`, `devices`) y sustituir fixtures vista por vista.
-4. Añadir estados de carga, error, vacío y reintento; mantener la interfaz sincronizada solo después de una respuesta satisfactoria.
-5. Incorporar migraciones de base de datos, índices, restricciones, bitácora y pruebas de autorización.
-6. Probar desconexión, duplicados MQTT, permisos por rol, expiración de sesión, concurrencia y uso móvil.
+Ya existe el cliente HTTP compartido `src/shared/services/apiClient.js`, configurado mediante `VITE_API_BASE_URL`, y se usa en las vistas conectadas de personas, huellas, dispositivos y asistencia. El panel de eventos de ESP32 es una página servida por la API, por lo que no utiliza el cliente React.
+
+Pendiente para completar la integración:
+
+1. Sustituir gradualmente los datos de muestra de grupos, calendario, docentes y otras vistas por endpoints reales.
+2. Implementar autenticación y autorización antes de exponer datos fuera de desarrollo.
+3. Añadir estados de carga, error, vacío y reintento a las vistas aún no conectadas.
+4. Probar desconexión, mensajes MQTT inválidos/duplicados, expiración de sesión, concurrencia y uso móvil.
 
 Las variables `VITE_*` se entregan al navegador y son públicas; solo deben contener configuración no secreta, como la URL HTTPS de la API. Credenciales de base de datos, secretos de sesión y credenciales MQTT deben residir en el backend/gestor de secretos.
+
+## Esquema actual de SQL Server
+
+La API registra el contexto `SkipntDBContext` en `api/data/SkipntDBContext.cs`. Las migraciones en `api/Migrations/` crean el esquema SQL Server; en desarrollo, la cadena predeterminada usa SQL Server LocalDB y la base `SkipntDBContext`. El modelo actual tiene estas entidades (nombres de las propiedades C#):
+
+| Entidad / tabla | Clave y datos principales | Relaciones y reglas configuradas |
+|---|---|---|
+| `Persons` | `NumControl` (`int`, PK), `Nombre`, `ApellidoP`, `ApellidoM`, `RolPersona`. | Referencia para usuario, docente, huellas y asistencia. |
+| `Users` | `Id` (`int`), `NombreUsuario`, `Contrasena`, `NumCont_Usuario`. | `NumCont_Usuario` relaciona el usuario con una persona. La creación del usuario guarda la contraseña con `PasswordHasher`. |
+| `Classes` | `Clave` (`string`), `Carrera`, `Nombre`, `Aula`, `DiaSemana`, `HoraInicio`, `HoraFinal`, `Bloqueo`, `ESP_Dispositivo`, `Num_Docente`. | Dispositivo y persona docente; las dos relaciones usan `DeleteBehavior.Restrict`. |
+| `Devices` | `EspID` (`int`), `MacAddress`, `Ubicacion`, `EstadoDispositivo`, `UltimaVezActivo`. | `EspID` es el identificador empleado por `esp-{EspID}` en MQTT. |
+| `FingerPrints` | `Id` (`int`), `HuellaDact` (`string`, máximo 50), `NumControl`. | Índice único en `HuellaDact`; guarda la referencia/slot del sensor, no una imagen de huella. |
+| `Attendance` | `Id` (`int`), `NumControl`, `CodigoClase`, `Fecha`, `HoraLlegada`, `EstadoAsistencia`. | Índice único compuesto por `NumControl`, `CodigoClase` y `Fecha`. |
+
+El esquema actual **no** incluye tablas persistentes para sesiones web, historial genérico de eventos MQTT, batería, telemetría de distancia ni marcas de presión táctil. El `EventosHub` mantiene eventos solo en memoria para conexiones SSE activas; no es una bitácora ni una cola persistente. El esquema PostgreSQL que sigue es una propuesta para una evolución posterior, no una descripción de las migraciones existentes.
 
 ## Tablas propuestas para la base de datos
 

@@ -1,0 +1,22 @@
+@skipn_t_API_HostAddress = http://localhost:5263
+
+GET {{skipn_t_API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+
+### Últimos accesos guardados desde MQTT
+GET {{skipn_t_API_HostAddress}}/api/v1/attendance
+Accept: application/json
+
+### Consultar huellas registradas de una persona
+GET {{skipn_t_API_HostAddress}}/api/v1/fingerprints/persona/21430018
+Accept: application/json
+
+### Iniciar el enrolamiento por MQTT en ESP32 3
+POST {{skipn_t_API_HostAddress}}/api/v1/fingerprints/enrolar/3/21430018
+Accept: application/json
+
+### Consultar el estado de conexión de los dispositivos
+GET {{skipn_t_API_HostAddress}}/api/v1/devices
+Accept: application/json
