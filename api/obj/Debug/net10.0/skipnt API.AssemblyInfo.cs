@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("skipnt API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+79cc818e79ccbe0b67824820c6c256d6a5f00853")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c1a5d7958c2c2ffcf96676116158495864382990")]
 [assembly: System.Reflection.AssemblyProductAttribute("skipnt API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("skipnt API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -3,11 +3,13 @@ import { NavLink } from 'react-router-dom'
 const docenteItems = [
   { id: 'principal', icon: '▦', label: 'Principal' },
   { id: 'grupos', icon: '♧', label: 'Grupos' },
+  { id: 'justificaciones', icon: '✓', label: 'Justificaciones' },
   { id: 'calendario', icon: '▣', label: 'Calendario' },
+  { id: 'clases', icon: '◷', label: 'Clases y horarios' },
 ]
 
 const adminItems = [
-  ...docenteItems,
+  ...docenteItems.filter((item) => item.id !== 'justificaciones'),
   { id: 'docentes', icon: '♙', label: 'Docentes' },
   { id: 'alumnos', icon: '♧', label: 'Alumnos' },
   { id: 'registro', icon: '◎', label: 'Registro del Alumno' },

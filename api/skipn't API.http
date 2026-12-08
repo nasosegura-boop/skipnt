@@ -9,6 +9,17 @@ Accept: application/json
 GET {{skipn_t_API_HostAddress}}/api/v1/attendance
 Accept: application/json
 
+### Justificar una falta (requiere sesión de docente y alumno inscrito)
+POST {{skipn_t_API_HostAddress}}/api/v1/attendance/justificar
+Content-Type: application/json
+
+{
+  "codigoClase": "ASA-123",
+  "numControl": 23330602,
+  "fecha": "2026-12-08",
+  "motivo": "Justificante médico entregado al docente"
+}
+
 ### Consultar huellas registradas de una persona
 GET {{skipn_t_API_HostAddress}}/api/v1/fingerprints/persona/21430018
 Accept: application/json

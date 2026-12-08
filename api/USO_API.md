@@ -54,6 +54,15 @@ En `appsettings.Development.json` se puede modificar:
 
 CORS controla qué sitios web pueden llamar al navegador; no reemplaza autenticación ni autorización.
 
+### Autenticación
+
+Las rutas de los controladores requieren una sesión iniciada. La única ruta pública es `POST /api/v1/auth/login`, que recibe `nombreusuario` y `contrasena`. Si las credenciales son válidas, la API establece una cookie `HttpOnly` con duración de ocho horas y devuelve `username`, `role`, `numControl` y `fullName`. Los roles `Admin` y `Maestro` se presentan en la aplicación como `admin` y `docente`. La API aplica permisos por rol a las operaciones de clases.
+
+- `GET /api/v1/auth/me`: devuelve el usuario, rol, número de control y nombre completo de la sesión actual.
+- `POST /api/v1/auth/logout`: cierra la sesión.
+
+El cliente React comparte automáticamente la cookie con las solicitudes a la API; las conexiones SSE también la envían. Para otros clientes, conserva la cookie devuelta al iniciar sesión y envíala en las siguientes solicitudes. La interfaz y la API aplican permisos por rol a las operaciones de clases.
+
 ## 2. Uso desde React
 
 El cliente compartido se encuentra en `src/shared/services/apiClient.js`. La URL base se obtiene de `VITE_API_BASE_URL`; si no existe, usa:
@@ -79,7 +88,7 @@ const personas = await api.getPersons()
 const persona = await api.getPerson(21430018)
 ```
 
-El cliente agrega `Content-Type: application/json` a las solicitudes con cuerpo, interpreta errores JSON y texto plano y devuelve `null` para respuestas `204 No Content`.
+El cliente agrega `Content-Type: application/json` a las solicitudes con cuerpo, envía las cookies de sesión, interpreta errores JSON y texto plano y devuelve `null` para respuestas `204 No Content`.
 
 ## 3. Convenciones
 
@@ -182,9 +191,7 @@ Crear:
 }
 ```
 
-La contraseña se guarda mediante hash y no se devuelve. Responde `409` si el nombre de usuario existe y `400` si la persona asociada no existe.
-
-Esta API contiene operaciones CRUD de usuarios, pero actualmente no expone endpoints de inicio de sesión ni autorización. No se debe considerar segura para producción sin implementar autenticación y permisos.
+La contraseña se guarda mediante hash y no se devuelve. Responde `409` si el nombre de usuario existe y `400` si la persona asociada no existe. Se requiere una sesión iniciada para usar este recurso.
 
 ## 7. Clases
 
@@ -197,6 +204,11 @@ Recurso: `/api/v1/classes`
 | `POST` | `/classes` | Crea una clase y devuelve `201` |
 | `PUT` | `/classes/{clave}` | Actualiza una clase y devuelve `204` |
 | `DELETE` | `/classes/{clave}` | Elimina una clase y devuelve `204` |
+| `GET` | `/classes/{clave}/students` | Lista estudiantes asignados |
+| `GET` | `/classes/{clave}/students/available` | Lista estudiantes aún no asignados (Admin) |
+| `POST` | `/classes/{clave}/students/{numControl}` | Asigna un estudiante existente (Admin) |
+| `DELETE` | `/classes/{clave}/students/{numControl}` | Quita la asignación sin borrar al estudiante (Admin) |
+| `POST` | `/classes/{clave}/demo-students` | Crea/asigna 10 estudiantes de demostración (Admin) |
 
 Crear:
 
@@ -209,6 +221,7 @@ Crear:
   "diaSemana": "Monday",
   "horaInicio": "08:00:00",
   "horaFinal": "09:30:00",
+  "toleranciaLlegadaMin": 10,
   "bloqueo": false,
   "esp_Dispositivo": 3,
   "num_Docente": 21430018
@@ -221,9 +234,14 @@ Restricciones actuales:
 - El dispositivo y el docente deben existir.
 - `diaSemana` usa el nombre JSON de `System.DayOfWeek`.
 - `horaInicio` y `horaFinal` usan formato de `TimeOnly`.
+- `toleranciaLlegadaMin` admite de 0 a 30 minutos y define hasta cuándo una llegada se marca `Presente`; después se conserva la regla existente de `Retardo` hasta el minuto 30 y `Falta` después.
 - `POST` responde `409` si la clave ya existe.
 
-Actualizar no permite cambiar la clave ni asociar un dispositivo; sí permite cambiar carrera, aula, horario, bloqueo y docente.
+Actualizar no permite cambiar la clave ni asociar un dispositivo. Admin puede cambiar carrera, aula, horario, tolerancia, bloqueo y docente. El docente solo puede modificar la tolerancia de una clase que tenga asignada; el resto de los campos se conserva. Solo Admin puede crear o eliminar clases. En las consultas, el docente solo recibe sus propias clases.
+
+En la aplicación, `/admin/clases` permite a Admin crear clases y editar su día, horario, tolerancia y estado de bloqueo. En `/docente/clases`, cada docente puede editar la hora límite para marcar Presente de sus clases asignadas. La hora se convierte en `toleranciaLlegadaMin` y se usa en la siguiente lectura del ESP32; para crear una clase deben existir previamente el dispositivo y una persona con rol `Maestro`.
+
+Las inscripciones se guardan en la tabla `ClassEnrollments`; una persona puede pertenecer a varias clases. La página autenticada `/api/v1/eventos/prueba` conserva el monitor SSE del ESP32 e incluye la lista de alumnos por clase. Admin puede asignar o quitar alumnos y, para ASA-123, cargar de forma idempotente diez personas ficticias con números dentro del rango `2333xxxx`; solo se agregan si se solicitan explícitamente. El docente puede consultar la lista de sus clases asignadas. El enrolamiento biométrico de estos alumnos se solicita directamente mediante la API, no desde esta página.
 
 ## 8. Dispositivos
 
@@ -268,23 +286,23 @@ Recurso: `/api/v1/fingerprints`
 
 | Método | Ruta | Respuesta |
 |---|---|---|
-| `GET` | `/fingerprints/persona/{numControl}` | Huellas registradas de la persona |
-| `GET` | `/fingerprints/{id}` | Huella por identificador |
-| `POST` | `/fingerprints` | Crea una referencia de huella y devuelve `201` |
-| `PUT` | `/fingerprints/{id}` | Actualiza el código y devuelve `204` |
-| `DELETE` | `/fingerprints/{id}` | Elimina y devuelve `204` |
-| `POST` | `/fingerprints/enrolar/{espId}/{numControl}` | Solicita enrolamiento por MQTT y devuelve `202` |
+| `GET` | `/fingerprints/persona/{numControl}` | Admin o el propio docente consulta sus huellas |
+| `GET` | `/fingerprints/{id}` | Admin o el dueño docente consulta la huella |
+| `POST` | `/fingerprints` | Admin crea una referencia manual y devuelve `201` |
+| `PUT` | `/fingerprints/{id}` | Admin actualiza el código y devuelve `204` |
+| `DELETE` | `/fingerprints/{id}` | Admin elimina y devuelve `204` |
+| `POST` | `/fingerprints/enrolar/{espId}/{numControl}` | Admin o el propio docente solicita enrolamiento MQTT; devuelve `202` |
 
 Crear manualmente una referencia:
 
 ```json
 {
-  "huellaDact": "1",
+  "huellaDact": "3:1",
   "numControl": 21430018
 }
 ```
 
-Cada persona puede tener como máximo cinco huellas. Se rechazan números de control inexistentes y códigos de huella duplicados.
+Cada persona puede tener como máximo cinco huellas. `huellaDact` identifica el lector y el slot (`espId:slot`); no contiene la imagen ni la plantilla biométrica. Admin puede enrolar alumnos y docentes; un docente solo puede consultar y enrolar sus propias huellas.
 
 ### Enrolamiento
 
@@ -293,7 +311,7 @@ POST /api/v1/fingerprints/enrolar/3/21430018
 Accept: application/json
 ```
 
-La API valida que existan la persona y el dispositivo, publica el siguiente JSON en MQTT y devuelve `202 Accepted`:
+La API valida que existan la persona y el dispositivo, verifica el límite de cinco huellas y publica el siguiente JSON en MQTT. Admin puede solicitar el enrolamiento de cualquier persona; un docente solo el suyo propio. Devuelve `202 Accepted` al enviar la solicitud:
 
 ```json
 {
@@ -316,22 +334,57 @@ El payload es texto JSON:
 }
 ```
 
-Cuando el ESP32 confirma en `skipnt/huella/3`, la API registra el slot. El payload esperado contiene:
+El ESP32 muestra en el Monitor Serie el inicio y las instrucciones de captura, busca un slot libre en el AS608 y solicita tres pasadas del mismo dedo. Las dos primeras crean el modelo; la tercera lo valida contra el slot asignado y el firmware elimina el modelo temporal si no coincide. Durante el proceso publica el avance en `skipnt/enrolamiento/{espId}`; la API lo envía por SSE (`GET /api/v1/eventos`) al Admin y al docente propietario para mostrar las pasadas en vivo. Cuando el sensor confirma las tres pasadas, el ESP32 publica en `skipnt/huella/{espId}`. La API registra el slot con el control de la persona:
 
 ```json
 {
   "numControl": 21430018,
-  "huellaDact": "1"
+  "huellaDact": "3:1"
 }
 ```
 
-Después de enviar la solicitud, la web debe consultar nuevamente:
+La API responde en `skipnt/respuesta/{espId}` con `ok`, `mensaje`, `numControl` y `huellaDact`; después de persistir, también publica por SSE el estado final `confirmada` o `error`. Si rechaza el registro, el ESP32 intenta borrar del sensor el slot recién guardado. La interfaz de Admin para docentes está en `/admin/docentes`; cada docente también puede registrar su propia huella en `/docente/clases`. La página refleja cada pasada por SSE y mantiene la consulta de respaldo:
 
 ```javascript
 const huellas = await api.getFingerprints(21430018)
 ```
 
 La confirmación correcta debe basarse en que aparezca el nuevo registro, no únicamente en el `202`.
+
+#### Prueba de enrolamiento desde PowerShell
+
+Este flujo crea/asigna los diez alumnos demo de ASA-123, elige el primer ESP32 que reporte `Activo` y solicita una huella para el primer alumno. Sustituye la contraseña y confirma que el ESP32 correcto está conectado:
+
+```powershell
+$base = 'http://localhost:5263/api/v1'
+$session = [Microsoft.PowerShell.Commands.WebRequestSession]::new()
+$credentials = @{
+  nombreusuario = 'Admin'
+  contrasena = '<contraseña de Admin>'
+} | ConvertTo-Json
+
+Invoke-RestMethod -Uri "$base/auth/login" -Method Post `
+  -WebSession $session -ContentType 'application/json' -Body $credentials | Out-Null
+
+$students = Invoke-RestMethod -Uri "$base/classes/ASA-123/demo-students" `
+  -Method Post -WebSession $session
+$device = Invoke-RestMethod -Uri "$base/devices" -WebSession $session |
+  Where-Object { $_.estadoDispositivo -eq 'Activo' } |
+  Select-Object -First 1
+if (-not $device) { throw 'No hay un ESP32 activo para el enrolamiento.' }
+
+$student = $students | Select-Object -First 1
+Invoke-RestMethod -Uri "$base/fingerprints/enrolar/$($device.espID)/$($student.numControl)" `
+  -Method Post -WebSession $session
+```
+
+Después de recibir `202 Accepted`, sigue la indicación del sensor y coloca el dedo tres veces, retirándolo entre pasadas. Verifica el resultado consultando:
+
+```powershell
+Invoke-RestMethod -Uri "$base/fingerprints/persona/$($student.numControl)" -WebSession $session
+```
+
+La solicitud no crea una huella ficticia: el registro aparece solo después de que el ESP32 confirme el slot por MQTT.
 
 ## 10. Asistencia
 
@@ -345,13 +398,25 @@ Recurso: `/api/v1/attendance`
 | `GET` | `/attendance/clase/{clave}` | Asistencias de una clase |
 | `GET` | `/attendance/clase/{clave}?fecha=2026-12-05` | Asistencias de una clase y fecha |
 | `POST` | `/attendance/registrar` | Registra una lectura y devuelve `200` o `400` |
+| `POST` | `/attendance/justificar` | El docente justifica a un alumno inscrito en su clase |
+
+La justificación requiere sesión de docente, alumno inscrito en la clase, una fecha pasada o actual que coincida con el día de la clase y un motivo de hasta 500 caracteres. Una asistencia `Falta` pasa a `Justificada`; si no existe asistencia para esa fecha, se crea una entrada justificada sin hora de llegada. No se pueden cambiar asistencias `Presente`, `Retardo` ni una justificación previa. La respuesta es `200` al actualizar y `201` al crear.
+
+```json
+{
+  "codigoClase": "ASA-123",
+  "numControl": 23330602,
+  "fecha": "2026-12-08",
+  "motivo": "Justificante médico entregado al docente"
+}
+```
 
 Registrar desde una integración HTTP:
 
 ```json
 {
   "espID": 3,
-  "huellaDact": "1"
+  "huellaDact": "3:1"
 }
 ```
 
@@ -366,6 +431,7 @@ Posibles respuestas:
 ```text
 Huella no reconocida.
 No hay clase activa.
+El alumno no está asignado a esta clase.
 Asistencia ya registrada hoy.
 ```
 
@@ -382,16 +448,16 @@ Registro devuelto por `GET`:
 }
 ```
 
-El servicio de asistencia acepta lecturas hasta 15 minutos antes del inicio, considera presente hasta 10 minutos después y retardo hasta 30 minutos. Fuera de ese margen devuelve `Falta`.
+El servicio registra la lectura solo si la persona está asignada a la clase activa vinculada al dispositivo y la lectura ocurre entre 15 minutos antes del inicio y la hora final. `ToleranciaLlegadaMin` define hasta cuándo se marca `Presente`; después se clasifica como `Retardo` hasta 30 minutos tras el inicio y luego `Falta`. Solo se guarda una lectura diaria por persona y clase.
 
 Los ESP32 pueden publicar directamente:
 
 ```text
 Tema: skipnt/asistencia/3
-Payload: {"espID":3,"huellaDact":"1"}
+Payload: {"espID":3,"huellaDact":"3:1"}
 ```
 
-La API necesita que el ESP32 se identifique con `esp-3` y envíe la contraseña MQTT configurada. El broker local escucha en el puerto `1883`.
+Al reconocer una huella, `ESP32code/Conexion_Api/Conexion_Api.ino` envía el ID compuesto del lector y el slot a este tema; también solicita validar el acceso. Los registros aparecen en `GET /api/v1/attendance` y `GET /api/v1/attendance/clase/{clave}`. La API necesita que el ESP32 se identifique con `esp-3` y envíe la contraseña MQTT configurada. El broker local escucha en el puerto `1883`.
 
 Temas MQTT reconocidos:
 

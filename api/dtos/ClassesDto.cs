@@ -20,6 +20,8 @@ namespace skipn_t_API.dtos
         public TimeOnly HoraInicio { get; set; }
         [Required]
         public TimeOnly HoraFinal { get; set; }
+        [Range(0, 30)]
+        public int ToleranciaLlegadaMin { get; set; } = 10;
         public bool Bloqueo { get; set; }
         public int ESP_Dispositivo { get; set; }
         [Required]
@@ -33,6 +35,8 @@ namespace skipn_t_API.dtos
         public DayOfWeek DiaSemana { get; set; }
         public TimeOnly HoraInicio { get; set; }
         public TimeOnly HoraFinal { get; set; }
+        [Range(0, 30)]
+        public int ToleranciaLlegadaMin { get; set; } = 10;
         public bool Bloqueo { get; set; }
         public int Num_Docente { get; set; }
     }
@@ -46,6 +50,7 @@ namespace skipn_t_API.dtos
         public DayOfWeek DiaSemana { get; set; }
         public TimeOnly HoraInicio { get; set; }
         public TimeOnly HoraFinal { get; set; }
+        public int ToleranciaLlegadaMin { get; set; }
         public bool Bloqueo { get; set; }
         public int ESP_Dispositivo { get; set; }
         public int Num_Docente { get; set; }

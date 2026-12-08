@@ -25,6 +25,7 @@ namespace skipn_t_API.dtos
                 DiaSemana = Class.DiaSemana,
                 HoraInicio = Class.HoraInicio,
                 HoraFinal = Class.HoraFinal,
+                ToleranciaLlegadaMin = Class.ToleranciaLlegadaMin,
                 Bloqueo = Class.Bloqueo,
                 ESP_Dispositivo = Class.ESP_Dispositivo,
                 Num_Docente = Class.Num_Docente,
@@ -62,7 +63,8 @@ namespace skipn_t_API.dtos
                 CodigoClase = Atendance.CodigoClase,
                 Fecha = Atendance.Fecha,
                 HoraLlegada = Atendance.HoraLlegada,
-                EstadoAsistencia = Atendance.EstadoAsistencia
+                EstadoAsistencia = Atendance.EstadoAsistencia,
+                MotivoJustificacion = Atendance.MotivoJustificacion,
 
             };
         }

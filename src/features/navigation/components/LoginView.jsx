@@ -1,24 +1,31 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { api } from '../../../shared/services/apiClient.js'
 
-export function LoginView() {
+export function LoginView({ onLogin }) {
   const navigate = useNavigate()
-  const [hasError, setHasError] = useState(false)
+  const [error, setError] = useState('')
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
-  function signIn(event) {
+  async function signIn(event) {
     event.preventDefault()
+    setError('')
+    setIsSubmitting(true)
     const formData = new FormData(event.currentTarget)
-    const username = String(formData.get('username') ?? '').trim().toLowerCase()
-    const password = formData.get('password')
-    const rolesByUsername = { admin: 'admin', docente: 'docente' }
-    const role = rolesByUsername[username]
+    const username = String(formData.get('username') ?? '').trim()
+    const password = String(formData.get('password') ?? '')
 
-    if (role && password === '12345678') {
-      navigate(`/${role}`)
-      return
+    try {
+      const user = await api.login({ nombreusuario: username, contrasena: password })
+      const currentUser = await onLogin(user)
+      navigate(`/${currentUser?.role ?? user.role}`, { replace: true })
+    } catch (loginError) {
+      setError(loginError.status === 401
+        ? 'Usuario o contraseña incorrectos.'
+        : 'No se pudo conectar con el servidor. Verifica que la API esté encendida.')
+    } finally {
+      setIsSubmitting(false)
     }
-
-    setHasError(true)
   }
 
   return (
@@ -36,10 +43,12 @@ export function LoginView() {
         <form className="login-form" onSubmit={signIn}>
           <label>Usuario<input autoComplete="username" name="username" required placeholder="Tu usuario" /></label>
           <label>Contraseña<input autoComplete="current-password" name="password" type="password" required placeholder="Tu contraseña" /></label>
-          {hasError && <p className="login-error" role="alert">Usuario o contraseña incorrectos.</p>}
-          <button type="submit" className="button-primary login-submit">Iniciar sesión <span aria-hidden="true">→</span></button>
+          {error && <p className="login-error" role="alert">{error}</p>}
+          <button type="submit" className="button-primary login-submit" disabled={isSubmitting}>
+            {isSubmitting ? 'Verificando…' : 'Iniciar sesión'} <span aria-hidden="true">→</span>
+          </button>
         </form>
-        <p className="login-note"><span className="status-dot dot-good" /> Acceso de demostración · Admin o Docente</p>
+        <p className="login-note"><span className="status-dot dot-good" /> Acceso validado por el servidor</p>
       </section>
       <span className="login-footer">Skipn't · Control Inteligente</span>
     </main>

@@ -14,6 +14,8 @@ namespace skipn_t_API.models
         public DayOfWeek DiaSemana { get; set; }
         public TimeOnly HoraInicio { get; set; }
         public TimeOnly HoraFinal { get; set; }
+        [Range(0, 30)]
+        public int ToleranciaLlegadaMin { get; set; } = 10;
         public bool Bloqueo { get; set; }
         public int ESP_Dispositivo { get; set; }
         [ForeignKey(nameof(ESP_Dispositivo))]
@@ -21,6 +23,7 @@ namespace skipn_t_API.models
         public int Num_Docente { get; set; }
         [ForeignKey(nameof(Num_Docente))]
         public Persons? Docente { get; set; }
+        public ICollection<ClassEnrollment> Enrollments { get; set; } = new List<ClassEnrollment>();
 
     }
 }

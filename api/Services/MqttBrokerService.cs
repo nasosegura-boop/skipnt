@@ -13,6 +13,20 @@ namespace skipn_t_API.Services
         public string HuellaDact { get; set; } = string.Empty;
     }
 
+    public class ProgresoEnrolamientoMsg
+    {
+        public int NumControl { get; set; }
+        public int Paso { get; set; }
+        public int Total { get; set; }
+        public string Estado { get; set; } = string.Empty;
+        public string Mensaje { get; set; } = string.Empty;
+    }
+
+    public class EstadoTouchMsg
+    {
+        public bool? Tocado { get; set; }
+    }
+
     public class MqttBrokerService : BackgroundService
     {
         private readonly IServiceScopeFactory _scopeFactory;
@@ -73,7 +87,7 @@ namespace skipn_t_API.Services
                 var partes = e.ApplicationMessage.Topic.Split('/');   // skipnt/{tipo}/{espId}
                 if (partes.Length != 3 || partes[0] != "skipnt" || !int.TryParse(partes[2], out var espId)
                     || e.ClientId != $"esp-{espId}"
-                    || partes[1] is not ("asistencia" or "heartbeat" or "huella" or "touch" or "distancia" or "cerradura"))
+                    || partes[1] is not ("acceso" or "asistencia" or "enrolamiento" or "heartbeat" or "huella" or "touch" or "distancia" or "cerradura"))
                 {
                     e.ProcessPublish = false;
                     return;
@@ -97,10 +111,77 @@ namespace skipn_t_API.Services
                     if (partes[1] is "touch" or "heartbeat" or "cerradura")
                         _eventos.Publicar(e.ApplicationMessage.Topic, payload);
 
+                    if (partes[1] == "enrolamiento")
+                    {
+                        var progress = JsonSerializer.Deserialize<ProgresoEnrolamientoMsg>(payload, JsonOpts);
+                        if (progress is null ||
+                            progress.NumControl < 1 ||
+                            progress.Paso is < 0 or > 3 ||
+                            progress.Total != 3 ||
+                            progress.Estado is not ("capturando" or "retirar" or "verificando" or "error") ||
+                            (progress.Estado != "error" && progress.Paso == 0) ||
+                            string.IsNullOrWhiteSpace(progress.Mensaje) ||
+                            !await db.Persons.AnyAsync(person => person.NumControl == progress.NumControl))
+                        {
+                            _log.LogWarning("Progreso de enrolamiento inválido recibido de ESP {Id}", espId);
+                            return;
+                        }
+
+                        _eventos.PublicarEnrolamiento(
+                            progress.NumControl,
+                            e.ApplicationMessage.Topic,
+                            payload);
+                        return;
+                    }
+
+                    if (partes[1] == "touch")
+                    {
+                        var touch = JsonSerializer.Deserialize<EstadoTouchMsg>(payload, JsonOpts);
+                        if (touch?.Tocado is not bool tocado)
+                        {
+                            _log.LogWarning("Lectura táctil inválida recibida de ESP {Id}", espId);
+                            return;
+                        }
+
+                        if (tocado)
+                        {
+                            var attendanceService = scope.ServiceProvider.GetRequiredService<AttendanceService>();
+                            var dentroDeHorario = await attendanceService.HayClaseActivaAsync(espId);
+                            var comando = dentroDeHorario ? "ALTO" : "FALTA";
+                            await Publicar($"skipnt/comando/{espId}", comando);
+                            _log.LogInformation(
+                                "ESP {Id} solicita acceso: {Comando}",
+                                espId,
+                                comando);
+                        }
+                    }
+
+                    if (partes[1] == "acceso")
+                    {
+                        if (payload != "AS608")
+                        {
+                            _log.LogWarning("Solicitud de acceso inválida recibida de ESP {Id}", espId);
+                            return;
+                        }
+
+                        var attendanceService = scope.ServiceProvider.GetRequiredService<AttendanceService>();
+                        var dentroDeHorario = await attendanceService.HayClaseActivaAsync(espId);
+                        var comando = dentroDeHorario ? "ACCESO:ALTO" : "ACCESO:FALTA";
+                        await Publicar($"skipnt/comando/{espId}", comando);
+                        _log.LogInformation(
+                            "ESP {Id} solicita acceso por huella: {Comando}",
+                            espId,
+                            comando);
+                    }
+
                     if (partes[1] == "asistencia")
                     {
                         var msg = JsonSerializer.Deserialize<RegistrarAsistenciaDto>(payload, JsonOpts);
-                        if (msg is null) return;
+                        if (msg is null || msg.EspID != espId || string.IsNullOrWhiteSpace(msg.HuellaDact))
+                        {
+                            _log.LogWarning("Solicitud de asistencia inválida recibida de ESP {Id}", espId);
+                            return;
+                        }
                         var service = scope.ServiceProvider.GetRequiredService<AttendanceService>();
                         var (ok, mensaje) = await service.RegistrarAsync(espId, msg.HuellaDact);
                         _log.LogInformation("ESP {Id} asistencia: {Ok} {Msg}", espId, ok, mensaje);
@@ -113,7 +194,26 @@ namespace skipn_t_API.Services
                         var service = scope.ServiceProvider.GetRequiredService<AttendanceService>();
                         var (ok, mensaje) = await service.EnrolarHuellaAsync(msg.NumControl, msg.HuellaDact);
                         _log.LogInformation("ESP {Id} huella: {Ok} {Msg}", espId, ok, mensaje);
-                        await Publicar($"skipnt/respuesta/{espId}", new { ok, mensaje });
+                        var estadoEnrolamiento = ok ? "confirmada" : "error";
+                        var eventoEnrolamiento = JsonSerializer.Serialize(new
+                        {
+                            numControl = msg.NumControl,
+                            paso = 3,
+                            total = 3,
+                            estado = estadoEnrolamiento,
+                            mensaje
+                        });
+                        _eventos.PublicarEnrolamiento(
+                            msg.NumControl,
+                            $"skipnt/enrolamiento/{espId}",
+                            eventoEnrolamiento);
+                        await Publicar($"skipnt/respuesta/{espId}", new
+                        {
+                            ok,
+                            mensaje,
+                            numControl = msg.NumControl,
+                            huellaDact = msg.HuellaDact
+                        });
                     }
                 }
                 catch (Exception ex)
@@ -150,5 +250,6 @@ namespace skipn_t_API.Services
                 .Build();
             return _server!.InjectApplicationMessage(new InjectedMqttApplicationMessage(msg));
         }
+
     }
 }

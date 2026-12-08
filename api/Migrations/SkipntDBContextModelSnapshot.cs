@@ -39,8 +39,12 @@ namespace skipn_t_API.Migrations
                     b.Property<DateOnly>("Fecha")
                         .HasColumnType("date");
 
-                    b.Property<DateTime>("HoraLlegada")
+                    b.Property<DateTime?>("HoraLlegada")
                         .HasColumnType("datetime2");
+
+                    b.Property<string>("MotivoJustificacion")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
 
                     b.Property<int>("NumControl")
                         .HasColumnType("int");
@@ -53,6 +57,21 @@ namespace skipn_t_API.Migrations
                         .IsUnique();
 
                     b.ToTable("Attendance");
+                });
+
+            modelBuilder.Entity("skipn_t_API.models.ClassEnrollment", b =>
+                {
+                    b.Property<string>("ClassKey")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("StudentNumControl")
+                        .HasColumnType("int");
+
+                    b.HasKey("ClassKey", "StudentNumControl");
+
+                    b.HasIndex("StudentNumControl");
+
+                    b.ToTable("ClassEnrollments");
                 });
 
             modelBuilder.Entity("skipn_t_API.models.Classes", b =>
@@ -89,6 +108,11 @@ namespace skipn_t_API.Migrations
 
                     b.Property<int>("Num_Docente")
                         .HasColumnType("int");
+
+                    b.Property<int>("ToleranciaLlegadaMin")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(10);
 
                     b.HasKey("Clave");
 
@@ -219,6 +243,25 @@ namespace skipn_t_API.Migrations
                     b.Navigation("Persona");
                 });
 
+            modelBuilder.Entity("skipn_t_API.models.ClassEnrollment", b =>
+                {
+                    b.HasOne("skipn_t_API.models.Classes", "Class")
+                        .WithMany("Enrollments")
+                        .HasForeignKey("ClassKey")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("skipn_t_API.models.Persons", "Student")
+                        .WithMany("Enrollments")
+                        .HasForeignKey("StudentNumControl")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Class");
+
+                    b.Navigation("Student");
+                });
+
             modelBuilder.Entity("skipn_t_API.models.Classes", b =>
                 {
                     b.HasOne("skipn_t_API.models.Device", "Dispositivo_ESP")
@@ -258,8 +301,15 @@ namespace skipn_t_API.Migrations
                     b.Navigation("Usuario");
                 });
 
+            modelBuilder.Entity("skipn_t_API.models.Classes", b =>
+                {
+                    b.Navigation("Enrollments");
+                });
+
             modelBuilder.Entity("skipn_t_API.models.Persons", b =>
                 {
+                    b.Navigation("Enrollments");
+
                     b.Navigation("Huellas");
                 });
 #pragma warning restore 612, 618

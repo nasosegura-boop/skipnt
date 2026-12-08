@@ -26,16 +26,18 @@ Panel HTML servido por la API ◄── SSE /api/v1/eventos
 
 ## Telemetría implementada con `Conexion_Api.ino`
 
-El firmware considerado para la integración web es [`ESP32code/Conexion_Api.ino`](./ESP32code/Conexion_Api.ino). Actualmente publica estos temas:
+El firmware considerado para la integración web es [`ESP32code/Conexion_Api/Conexion_Api.ino`](./ESP32code/Conexion_Api/Conexion_Api.ino). Actualmente publica estos temas:
 
 | Tema MQTT | Frecuencia/condición | Payload | Uso en la web |
 |---|---|---|---|
 | `skipnt/heartbeat/{espId}` | Cada 5 segundos | Texto `ok` | Estado de conectividad del ESP32. |
 | `skipnt/touch/{espId}` | Cuando cambia el estado táctil | `{"tocado":true}` o `{"tocado":false}` | Estado actual del pin táctil y hora de la última presión. |
+| `skipnt/acceso/{espId}` | Cuando el AS608 reconoce una huella local | Texto `AS608` | Solicita a la API validar el horario de clase; no envía el ID biométrico. |
+| `skipnt/cerradura/{espId}` | Al iniciar y al cambiar GPIO 18 | `{"pin":18,"estado":"HIGH"}` o `{"pin":18,"estado":"LOW"}` | Estado eléctrico reportado del relevador por SSE. |
 
-El firmware detecta el panel táctil con `touchRead(4) < 50` y cambia la salida local del pin 2. Publica el tópico táctil solo cuando cambia el estado; al presionar envía `true` y al liberar envía `false`. El identificador predeterminado del firmware es `3`. No se documentan aquí SSID, contraseñas ni otros valores de red: deben mantenerse como configuración local.
+El firmware detecta el touch de GPIO 4 con calibración al iniciar, lee el AS608 por UART2 (GPIO 16/17) y usa OLED/VL53L0X por I2C (GPIO 21/22). GPIO 18 solo pasa a HIGH después de una huella reconocida y respuesta horaria `ACCESO:ALTO`; el pulso dura 3 segundos. El identificador predeterminado es `3`. No se documentan aquí SSID, contraseñas ni otros valores de red: deben mantenerse como configuración local.
 
-El broker valida que el cliente tenga ID `esp-{espId}`, la contraseña configurada en la API y un dispositivo con ese `EspID` registrado en SQL Server. Solo acepta los temas con formato `skipnt/{tipo}/{espId}` y tipos `asistencia`, `heartbeat`, `huella`, `touch`, `distancia` o `cerradura`. El firmware de esta integración usa únicamente `heartbeat` y `touch`; `distancia` no se muestra ni se transmite por SSE.
+El broker valida que el cliente tenga ID `esp-{espId}`, la contraseña configurada en la API y un dispositivo con ese `EspID` registrado en SQL Server. Solo acepta los temas con formato `skipnt/{tipo}/{espId}` y tipos `acceso`, `asistencia`, `heartbeat`, `huella`, `touch`, `distancia` o `cerradura`.
 
 ### Flujo del evento táctil y su hora
 
@@ -65,7 +67,7 @@ La página en `http://localhost:5263/api/v1/eventos/prueba` presenta:
 - Estado de bloqueo configurado en la clase. Esto representa la configuración de acceso, no el estado eléctrico de una cerradura.
 - Una tarjeta de distancia como marcador visual (`-- mm`); actualmente no lee ni procesa mediciones.
 
-`Conexion_Api.ino` no publica mediciones de distancia ni estado de cerradura. Aunque el broker permite un tema `cerradura` para otras integraciones, el firmware indicado no lo emite. El panel solo podrá mostrar un estado físico de cerradura si un dispositivo lo publica.
+El firmware publica el nivel reportado de GPIO 18 por `cerradura`; la API retransmite ese evento por SSE. La lectura del VL53L0X se presenta en la OLED, pero el firmware no publica el valor de distancia para el panel web.
 
 El backend considera `Activo` un dispositivo si recibió actividad válida en los últimos 5 segundos; si no, `GET /api/v1/devices` lo devuelve como `Apagado`. El panel consulta el endpoint cada 5 segundos, por lo que puede tardar hasta aproximadamente 10 segundos en reflejar la desconexión. Como el firmware envía heartbeat cada 5 segundos, este umbral estricto puede mostrar desconexiones breves si hay jitter en la red o en el envío.
 
@@ -122,7 +124,7 @@ Rutas disponibles para el flujo conectado:
 
 El endpoint de enrolamiento no confirma por sí solo que la huella se haya guardado. La API publica un comando JSON en `skipnt/comando/{espId}` y responde `202 Accepted`; la interfaz puede consultar después las huellas asociadas a la persona. El backend espera que el firmware publique la confirmación en `skipnt/huella/{espId}` con `numControl` y `huellaDact`. La asistencia se registra por MQTT en `skipnt/asistencia/{espId}` o mediante `POST /api/v1/attendance/registrar`.
 
-El contrato de personas/huellas/asistencia del backend es independiente del firmware sencillo [`Conexion_Api.ino`](./ESP32code/Conexion_Api.ino): ese sketch actualmente publica solo `touch` y `heartbeat`, y no implementa enrolamiento biométrico ni asistencia por huella. Para usar esas funciones se necesita un firmware que implemente sus mensajes MQTT. El ESP32 debe conectarse con client ID y usuario `esp-{espId}` y la clave MQTT configurada en la API. Mantén las credenciales solo en la configuración local, nunca en documentación pública ni en el frontend.
+El registro de huellas/alumnos y la asistencia biométrica aún no están integrados con este firmware. El AS608 mantiene sus plantillas localmente; `skipnt/acceso/{espId}` solo solicita la validación del horario y no envía un identificador de huella. El ESP32 debe conectarse con client ID y usuario `esp-{espId}` y la clave MQTT configurada en la API. Mantén las credenciales solo en la configuración local, nunca en documentación pública ni en el frontend.
 
 La tabla actual conserva el slot del sensor, no una imagen de huella. Protege el acceso a la API y a SQL Server, limita el uso a personal autorizado y define consentimiento/retención institucional antes de registrar biométricos reales. La API aún no implementa autenticación.
 

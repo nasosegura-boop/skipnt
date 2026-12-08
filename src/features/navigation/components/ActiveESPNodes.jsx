@@ -14,6 +14,7 @@ export function ActiveESPNodes() {
   const [devices, setDevices] = useState([])
   const [error, setError] = useState('')
   const [touchActivity, setTouchActivity] = useState({})
+  const [outputStatus, setOutputStatus] = useState({})
   const [eventsConnected, setEventsConnected] = useState(null)
 
   useEffect(() => {
@@ -40,34 +41,45 @@ export function ActiveESPNodes() {
   }, [])
 
   useEffect(() => {
-    const eventSource = new EventSource(`${API_BASE_URL}/eventos`)
+    const eventSource = new EventSource(`${API_BASE_URL}/eventos`, { withCredentials: true })
 
     eventSource.onopen = () => setEventsConnected(true)
     eventSource.onerror = () => setEventsConnected(false)
     eventSource.onmessage = (event) => {
       try {
         const message = JSON.parse(event.data)
-        const match = /^skipnt\/touch\/(\d+)$/.exec(message.topic ?? '')
-        if (!match) return
+        const topic = message.topic ?? ''
+        const touchMatch = /^skipnt\/touch\/(\d+)$/.exec(topic)
+        const outputMatch = /^skipnt\/cerradura\/(\d+)$/.exec(topic)
+        if (!touchMatch && !outputMatch) return
 
         const payload = typeof message.datos === 'string'
           ? JSON.parse(message.datos)
           : message.datos
-        if (typeof payload?.tocado !== 'boolean') return
-
-        const espId = Number(match[1])
         const receivedAt = message.hora ?? new Date().toISOString()
-        setTouchActivity((current) => ({
+        if (touchMatch) {
+          if (typeof payload?.tocado !== 'boolean') return
+          const espId = Number(touchMatch[1])
+          setTouchActivity((current) => ({
+            ...current,
+            [espId]: {
+              touched: payload.tocado,
+              lastPressedAt: payload.tocado
+                ? receivedAt
+                : current[espId]?.lastPressedAt ?? null,
+            },
+          }))
+          return
+        }
+
+        if (payload?.pin !== 18 || !['HIGH', 'LOW'].includes(payload.estado)) return
+        const espId = Number(outputMatch[1])
+        setOutputStatus((current) => ({
           ...current,
-          [espId]: {
-            touched: payload.tocado,
-            lastPressedAt: payload.tocado
-              ? receivedAt
-              : current[espId]?.lastPressedAt ?? null,
-          },
+          [espId]: { state: payload.estado, receivedAt },
         }))
       } catch (eventError) {
-        console.error('No se pudo interpretar un evento táctil del ESP32.', eventError)
+        console.error('No se pudo interpretar un evento del ESP32.', eventError)
       }
     }
 
@@ -83,6 +95,7 @@ export function ActiveESPNodes() {
       {devices.map((device) => {
         const online = device.estadoDispositivo === 'Activo'
         const activity = touchActivity[device.espID]
+        const output = outputStatus[device.espID]
         return (
           <div className="node-row" key={device.espID}>
             <span className="node-status"><i className={`status-dot ${online ? 'dot-good' : 'dot-warning'}`} /></span>
@@ -94,6 +107,12 @@ export function ActiveESPNodes() {
                   {activity?.lastPressedAt
                     ? `Última presión: ${formatTime(activity.lastPressedAt)}`
                     : 'Sin presión registrada'}
+                </small>
+                <span>GPIO 18: {output?.state ?? 'Sin estado recibido'}</span>
+                <small>
+                  {output?.receivedAt
+                    ? `Último reporte: ${formatTime(output.receivedAt)}`
+                    : 'Sin reporte de salida'}
                 </small>
               </div>
             </div>

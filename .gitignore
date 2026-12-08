@@ -148,6 +148,14 @@ vite.config.ts.timestamp-*
 # Astro generated types
 .astro/
 
+# .NET API
+/api/bin/
+/api/obj/
+/api/.vs/
+/api/TestResults/
+/api/*.user
+/api/*.suo
+
 # Turbo Repo (https://turborepo.dev/)
 .turbo
 

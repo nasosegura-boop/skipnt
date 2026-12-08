@@ -5,19 +5,30 @@ using Microsoft.AspNetCore.Mvc;
 
 public class EventosHub
 {
-    private readonly ConcurrentDictionary<Guid, Channel<string>> _clientes = new();
+    private sealed record Cliente(Channel<string> Canal, int? NumControl, bool EsAdmin);
+    private readonly ConcurrentDictionary<Guid, Cliente> _clientes = new();
 
     public void Publicar(string topic, string datos)
     {
         var json = JsonSerializer.Serialize(new { topic, datos, hora = DateTime.UtcNow });
-        foreach (var c in _clientes.Values) c.Writer.TryWrite(json);
+        foreach (var cliente in _clientes.Values) cliente.Canal.Writer.TryWrite(json);
     }
 
-    public (Guid, ChannelReader<string>) Suscribir()
+    public void PublicarEnrolamiento(int numControl, string topic, string datos)
+    {
+        var json = JsonSerializer.Serialize(new { topic, datos, hora = DateTime.UtcNow });
+        foreach (var cliente in _clientes.Values)
+        {
+            if (cliente.EsAdmin || cliente.NumControl == numControl)
+                cliente.Canal.Writer.TryWrite(json);
+        }
+    }
+
+    public (Guid, ChannelReader<string>) Suscribir(int? numControl, bool esAdmin)
     {
         var id = Guid.NewGuid();
         var canal = Channel.CreateBounded<string>(100);
-        _clientes[id] = canal;
+        _clientes[id] = new Cliente(canal, numControl, esAdmin);
         return (id, canal.Reader);
     }
 
@@ -33,7 +44,10 @@ public class EventosController(EventosHub hub) : ControllerBase
     {
         Response.ContentType = "text/event-stream";
         Response.Headers.CacheControl = "no-cache";
-        var (id, lector) = hub.Suscribir();
+        int? numControl = int.TryParse(User.FindFirst("numControl")?.Value, out var control)
+            ? control
+            : null;
+        var (id, lector) = hub.Suscribir(numControl, User.IsInRole("admin"));
         try
         {
             await Response.WriteAsync(": conectado\n\n", ct);
@@ -140,6 +154,27 @@ public class EventosController(EventosHub hub) : ControllerBase
     }
     .room strong { display: block; margin-bottom: 5px; }
     .room span { color: var(--muted); }
+    .roster-header, .roster-controls, .roster-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .roster-header { margin-bottom: 16px; }
+    .roster-header strong { margin-bottom: 5px; }
+    .roster-header span { color: var(--muted); font-size: 13px; }
+    .roster-controls { justify-content: flex-start; flex-wrap: wrap; margin: 12px 0; }
+    .roster-admin-only[hidden] { display: none; }
+    .roster-controls label { display: grid; gap: 6px; min-width: 220px; color: var(--muted); font-size: 13px; }
+    .roster-controls select, .roster-controls button, .roster-item button {
+      min-height: 38px; padding: 8px 12px; border: 1px solid var(--line);
+      border-radius: 10px; background: #fff; color: var(--ink); font: inherit;
+    }
+    .roster-controls button, .roster-item button { cursor: pointer; font-weight: 700; }
+    .roster-controls button:disabled { cursor: not-allowed; opacity: .55; }
+    .roster-list { display: grid; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
+    .roster-item { padding: 12px; border: 1px solid var(--line); border-radius: 12px; }
+    .roster-item strong { margin: 0; }
+    .roster-item small { color: var(--muted); }
+    .roster-status { margin: 10px 0; color: var(--muted); font-size: 13px; }
+    .roster-status.error { color: #b52c3b; }
     @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
     @media (max-width: 560px) {
       .shell { width: min(100% - 20px, 1180px); margin-top: 10px; }
@@ -147,6 +182,7 @@ public class EventosController(EventosHub hub) : ControllerBase
       .clock { min-width: 115px; }
       .heading { align-items: start; flex-direction: column; }
       .grid { grid-template-columns: 1fr; }
+      .roster-item { align-items: flex-start; }
     }
   </style>
 </head>
@@ -210,6 +246,30 @@ public class EventosController(EventosHub hub) : ControllerBase
         <strong id="roomTitle">Salón sin identificar</strong>
         <span id="roomDetail">Cargando clases y dispositivos asociados...</span>
       </section>
+
+      <section class="room" aria-labelledby="rosterTitle">
+        <div class="roster-header">
+          <div>
+            <strong id="rosterTitle">Alumnos por clase</strong>
+            <span>Consulta y administra las inscripciones de cada clase.</span>
+          </div>
+          <span id="rosterCount">0 alumnos</span>
+        </div>
+        <div class="roster-controls">
+          <label for="rosterClass">Clase
+            <select id="rosterClass" aria-label="Seleccionar clase"></select>
+          </label>
+          <button id="loadDemoStudents" class="roster-admin-only" type="button" hidden>Cargar alumnos de prueba</button>
+        </div>
+        <form id="assignStudentForm" class="roster-controls roster-admin-only" hidden>
+          <label for="availableStudent">Asignar alumno existente
+            <select id="availableStudent"></select>
+          </label>
+          <button type="submit">Asignar a la clase</button>
+        </form>
+        <p id="rosterStatus" class="roster-status" role="status" aria-live="polite"></p>
+        <ul id="rosterList" class="roster-list"></ul>
+      </section>
     </main>
   </div>
 
@@ -217,7 +277,8 @@ public class EventosController(EventosHub hub) : ControllerBase
     const state = {
       espId: null,
       devices: [],
-      classes: []
+      classes: [],
+      rosterIsAdmin: false
     };
 
     function formatDate(date) {
@@ -245,11 +306,178 @@ public class EventosController(EventosHub hub) : ControllerBase
       try { return JSON.parse(datos); } catch { return datos; }
     }
 
+    async function apiRequest(path, options = {}) {
+      const response = await fetch(`/api/v1${path}`, { ...options, credentials: 'include' });
+      const text = await response.text();
+      if (!response.ok) {
+        let message = text;
+        try {
+          const problem = JSON.parse(text);
+          message = problem.detail || problem.title || problem.message || text;
+        } catch { }
+        throw new Error(message || `Error HTTP ${response.status}`);
+      }
+      return text ? JSON.parse(text) : null;
+    }
+
+    function setRosterStatus(message, isError = false) {
+      const status = document.getElementById('rosterStatus');
+      status.textContent = message;
+      status.className = `roster-status${isError ? ' error' : ''}`;
+    }
+
+    function updateAvailableStudents(students) {
+      const select = document.getElementById('availableStudent');
+      select.replaceChildren();
+      const placeholder = document.createElement('option');
+      placeholder.value = '';
+      placeholder.textContent = students.length ? 'Selecciona un alumno' : 'No hay alumnos disponibles';
+      select.append(placeholder);
+      select.disabled = students.length === 0;
+      for (const student of students) {
+        const option = document.createElement('option');
+        option.value = student.numControl;
+        option.textContent = `${student.apellidoP} ${student.apellidoM} ${student.nombre} · ${student.numControl}`;
+        select.append(option);
+      }
+      document.querySelector('#assignStudentForm button').disabled = students.length === 0;
+    }
+
+    function renderRoster(students) {
+      const list = document.getElementById('rosterList');
+      list.replaceChildren();
+      document.getElementById('rosterCount').textContent =
+        `${students.length} ${students.length === 1 ? 'alumno' : 'alumnos'}`;
+
+      if (students.length === 0) {
+        const empty = document.createElement('li');
+        empty.className = 'roster-item';
+        empty.textContent = 'No hay alumnos asignados a esta clase.';
+        list.append(empty);
+        return;
+      }
+
+      for (const student of students) {
+        const item = document.createElement('li');
+        item.className = 'roster-item';
+        const details = document.createElement('div');
+        const name = document.createElement('strong');
+        name.textContent = `${student.nombre} ${student.apellidoP} ${student.apellidoM}`.trim();
+        const control = document.createElement('small');
+        control.textContent = `Número de control: ${student.numControl}`;
+        details.append(name, control);
+        item.append(details);
+
+        if (state.rosterIsAdmin) {
+          const remove = document.createElement('button');
+          remove.type = 'button';
+          remove.textContent = 'Quitar';
+          remove.setAttribute('aria-label', `Quitar a ${name.textContent} de la clase`);
+          remove.addEventListener('click', async () => {
+            const classKey = document.getElementById('rosterClass').value;
+            remove.disabled = true;
+            try {
+              await apiRequest(`/classes/${encodeURIComponent(classKey)}/students/${student.numControl}`, { method: 'DELETE' });
+              setRosterStatus('Se quitó al alumno de la clase.');
+              await refreshRoster();
+            } catch (error) {
+              setRosterStatus(error.message, true);
+              remove.disabled = false;
+            }
+          });
+          item.append(remove);
+        }
+        list.append(item);
+      }
+    }
+
+    async function refreshRoster() {
+      const classKey = document.getElementById('rosterClass').value;
+      const demoButton = document.getElementById('loadDemoStudents');
+      demoButton.disabled = classKey !== 'ASA-123';
+      document.getElementById('rosterList').replaceChildren();
+      document.getElementById('rosterCount').textContent = 'Cargando...';
+      setRosterStatus('Cargando la lista de alumnos...');
+      if (!classKey) {
+        document.getElementById('rosterCount').textContent = '0 alumnos';
+        updateAvailableStudents([]);
+        setRosterStatus('No hay clases disponibles para esta cuenta.', true);
+        return;
+      }
+
+      try {
+        const students = await apiRequest(`/classes/${encodeURIComponent(classKey)}/students`);
+        renderRoster(students);
+        if (state.rosterIsAdmin) {
+          const available = await apiRequest(`/classes/${encodeURIComponent(classKey)}/students/available`);
+          updateAvailableStudents(available);
+        }
+        setRosterStatus(classKey === 'ASA-123'
+          ? 'La carga de alumnos ficticios está disponible para ASA-123.'
+          : 'Selecciona ASA-123 para cargar los alumnos de prueba.');
+      } catch (error) {
+        document.getElementById('rosterCount').textContent = 'Sin datos';
+        setRosterStatus(error.message, true);
+      }
+    }
+
+    async function loadRoster() {
+      try {
+        const [user, classes] = await Promise.all([
+          apiRequest('/auth/me'),
+          apiRequest('/classes')
+        ]);
+        state.rosterIsAdmin = user.role === 'admin';
+        document.querySelectorAll('.roster-admin-only').forEach(element => {
+          element.hidden = !state.rosterIsAdmin;
+        });
+
+        const select = document.getElementById('rosterClass');
+        select.replaceChildren();
+        for (const classItem of classes) {
+          const option = document.createElement('option');
+          option.value = classItem.clave;
+          option.textContent = `${classItem.clave} · ${classItem.nombre}`;
+          select.append(option);
+        }
+        if (classes.some(classItem => classItem.clave === 'ASA-123')) {
+          select.value = 'ASA-123';
+        }
+        await refreshRoster();
+      } catch (error) {
+        setRosterStatus(error.message, true);
+      }
+    }
+
+    document.getElementById('rosterClass').addEventListener('change', refreshRoster);
+    document.getElementById('assignStudentForm').addEventListener('submit', async event => {
+      event.preventDefault();
+      const classKey = document.getElementById('rosterClass').value;
+      const numControl = document.getElementById('availableStudent').value;
+      if (!classKey || !numControl) return;
+      try {
+        await apiRequest(`/classes/${encodeURIComponent(classKey)}/students/${numControl}`, { method: 'POST' });
+        setRosterStatus('Se asignó al alumno a la clase.');
+        await refreshRoster();
+      } catch (error) {
+        setRosterStatus(error.message, true);
+      }
+    });
+    document.getElementById('loadDemoStudents').addEventListener('click', async () => {
+      try {
+        await apiRequest('/classes/ASA-123/demo-students', { method: 'POST' });
+        setRosterStatus('Se cargaron los alumnos de prueba en ASA-123.');
+        await refreshRoster();
+      } catch (error) {
+        setRosterStatus(error.message, true);
+      }
+    });
+
     async function loadConfiguration() {
       try {
         const [devicesResponse, classesResponse] = await Promise.all([
-          fetch('/api/v1/devices'),
-          fetch('/api/v1/classes')
+          fetch('/api/v1/devices', { credentials: 'include' }),
+          fetch('/api/v1/classes', { credentials: 'include' })
         ]);
         if (!devicesResponse.ok || !classesResponse.ok) {
           throw new Error('No fue posible consultar dispositivos y clases.');
@@ -386,20 +614,22 @@ public class EventosController(EventosHub hub) : ControllerBase
 
       if (topic.includes('/cerradura/')) {
         const cerradura = typeof payload === 'object'
-          ? payload.cerradura ?? payload.estado
+          ? payload.estado ?? payload.cerradura
           : payload;
-        const blocked = String(cerradura).toLowerCase().includes('bloque');
+        const outputState = String(cerradura).toUpperCase();
+        const isHigh = outputState === 'HIGH';
         const badge = document.getElementById('lockBadge');
-        badge.textContent = blocked ? 'Bloqueada' : 'Desbloqueada';
-        badge.className = `badge ${blocked ? 'danger' : ''}`;
-        document.getElementById('lockLabel').textContent = 'Estado reportado de la cerradura';
-        document.getElementById('lockValue').textContent = blocked ? 'Bloqueada' : 'Desbloqueada';
+        badge.textContent = `GPIO 18 ${outputState}`;
+        badge.className = `badge ${isHigh ? '' : 'warning'}`;
+        document.getElementById('lockLabel').textContent = 'Estado reportado de la salida';
+        document.getElementById('lockValue').textContent = outputState;
         document.getElementById('lockDetail').textContent =
           `Último cambio: ${formatTime(now)}`;
       }
     };
 
     loadConfiguration();
+    loadRoster();
     setInterval(loadConfiguration, 5000);
   </script>
 </body>

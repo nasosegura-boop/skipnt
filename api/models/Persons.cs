@@ -22,5 +22,6 @@ namespace skipn_t_API.models
         public Roles RolPersona { get; set; }
 
         public ICollection<FingerPrint> Huellas { get; set; } = new List<FingerPrint>();
+        public ICollection<ClassEnrollment> Enrollments { get; set; } = new List<ClassEnrollment>();
     }
 }

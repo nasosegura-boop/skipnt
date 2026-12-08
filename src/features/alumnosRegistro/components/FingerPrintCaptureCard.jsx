@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { api } from '../../../shared/services/apiClient.js'
+import { API_BASE_URL, api } from '../../../shared/services/apiClient.js'
 import { ClayCard } from '../../../shared/components/ClayCards.jsx'
 
 const MAX_FINGERPRINTS = 5
@@ -13,6 +13,8 @@ export function FingerPrintCaptureCard({ numControl, enabled = true, title = 'Ca
   const [baselineCount, setBaselineCount] = useState(0)
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
+  const [passStates, setPassStates] = useState(['waiting', 'waiting', 'waiting'])
+  const [progressMessage, setProgressMessage] = useState('')
 
   useEffect(() => {
     let cancelled = false
@@ -62,7 +64,7 @@ export function FingerPrintCaptureCard({ numControl, enabled = true, title = 'Ca
     if (!pending || !numControl) return undefined
     let cancelled = false
     let timer
-    const deadline = Date.now() + 90_000
+    const deadline = Date.now() + 120_000
 
     async function checkEnrollment() {
       try {
@@ -94,14 +96,61 @@ export function FingerPrintCaptureCard({ numControl, enabled = true, title = 'Ca
     }
   }, [pending, numControl, baselineCount])
 
+  useEffect(() => {
+    if (!pending || !numControl || !espId) return undefined
+
+    const events = new EventSource(`${API_BASE_URL}/eventos`, { withCredentials: true })
+    events.onmessage = (event) => {
+      let envelope
+      let progress
+      try {
+        envelope = JSON.parse(event.data)
+        if (envelope.topic !== `skipnt/enrolamiento/${espId}`) return
+        progress = JSON.parse(envelope.datos)
+      } catch (requestError) {
+        console.error('No se pudo interpretar el progreso de enrolamiento recibido.', requestError)
+        return
+      }
+
+      if (String(progress.numControl) !== String(numControl)) return
+
+      const step = Number(progress.paso)
+      const state = progress.estado
+      setProgressMessage(progress.mensaje ?? '')
+      setPassStates((current) => current.map((pass, index) => {
+        if (state === 'confirmada') return 'complete'
+        if (index < step - 1) return 'complete'
+        if (index === step - 1) {
+          if (state === 'error') return 'error'
+          if (state === 'retirar' || state === 'verificando') return 'complete'
+          return 'active'
+        }
+        return pass
+      }))
+
+      if (state === 'error') {
+        setPending(false)
+        setError(progress.mensaje || 'El ESP32 no pudo completar el enrolamiento.')
+      } else if (state === 'confirmada') {
+        setPending(false)
+        setMessage(progress.mensaje || 'Huella confirmada y guardada en la API.')
+        api.getFingerprints(numControl).then(setFingerprints).catch((requestError) => setError(requestError.message))
+      }
+    }
+
+    return () => events.close()
+  }, [pending, espId, numControl])
+
   async function requestEnrollment() {
     setError('')
     setMessage('')
+    setProgressMessage('')
+    setPassStates(['waiting', 'waiting', 'waiting'])
     setBaselineCount(fingerprints.length)
     setPending(true)
     try {
       await api.requestFingerprintEnrollment(espId, numControl)
-      setMessage('Solicitud enviada. Sigue las instrucciones del lector para colocar el dedo dos veces.')
+      setMessage('Solicitud enviada. Sigue las instrucciones del sensor para completar las tres pasadas.')
     } catch (requestError) {
       setPending(false)
       setError(requestError.message)
@@ -117,7 +166,7 @@ export function FingerPrintCaptureCard({ numControl, enabled = true, title = 'Ca
       <span className="section-eyebrow">MÓDULO BIOMÉTRICO ESP32</span>
       <div className="fingerprint-illustration" aria-hidden="true">⌁</div>
       <h2>{title}</h2>
-      <p>La API enviará la solicitud por MQTT. El registro se confirma cuando el ESP32 guarda el modelo y lo reporta.</p>
+      <p>La API enviará la solicitud por MQTT. El ESP32 solicitará tres pasadas y confirmará el registro tras validar la última.</p>
       <label className="fingerprint-device">
         Dispositivo
         <select aria-label="Dispositivo ESP32" value={espId} onChange={(event) => setEspId(event.target.value)} disabled={loading || pending}>
@@ -128,8 +177,21 @@ export function FingerPrintCaptureCard({ numControl, enabled = true, title = 'Ca
       <div className="fingerprint-progress"><span>Huellas registradas</span><strong>{fingerprints.length} / {MAX_FINGERPRINTS}</strong></div>
       <div className="progress-track"><span style={{ width: `${Math.min(100, (fingerprints.length / MAX_FINGERPRINTS) * 100)}%` }} /></div>
       <div className="capture-steps">{Array.from({ length: MAX_FINGERPRINTS }, (_, index) => <span key={index} className={index < fingerprints.length ? 'capture-active' : ''}>{index + 1}ª toma</span>)}</div>
+      {(pending || progressMessage) && (
+        <div className="enrollment-passes" aria-live="polite">
+          <div className="enrollment-passes-heading">Pasadas de enrolamiento</div>
+          <div className="enrollment-pass-list">
+            {passStates.map((state, index) => (
+              <span className={`enrollment-pass enrollment-pass-${state}`} key={index}>
+                {index + 1}. {state === 'complete' ? 'Lista' : state === 'active' ? 'En curso' : state === 'error' ? 'Error' : 'Pendiente'}
+              </span>
+            ))}
+          </div>
+          {progressMessage && <p className="enrollment-progress-message">{progressMessage}</p>}
+        </div>
+      )}
       <button className="button-primary capture-button" type="button" disabled={buttonDisabled} onClick={requestEnrollment}>
-        {pending ? 'Esperando al ESP32…' : full ? 'Máximo de 5 huellas' : `Añadir huella (${fingerprints.length + 1}/${MAX_FINGERPRINTS})`}
+        {pending ? 'Esperando al ESP32…' : full ? 'Máximo de 5 huellas' : `Registrar huella (${fingerprints.length + 1}/${MAX_FINGERPRINTS})`}
       </button>
       {loading && <p role="status">Consultando huellas y dispositivos…</p>}
       {!loading && availableDevices.length === 0 && <p role="status">No hay dispositivos ESP32 conectados disponibles.</p>}

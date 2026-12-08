@@ -190,3 +190,181 @@ C:\Users\rinku\.copilot\session-state\d749f036-5683-4b21-945f-393de3c24a2a\files
 C:\Users\rinku\.copilot\session-state\d749f036-5683-4b21-945f-393de3c24a2a\files\api-build-check\skipnt API.runtimeconfig.dev.json
 C:\Users\rinku\.copilot\session-state\d749f036-5683-4b21-945f-393de3c24a2a\files\api-build-check\skipnt API.dll
 C:\Users\rinku\.copilot\session-state\d749f036-5683-4b21-945f-393de3c24a2a\files\api-build-check\skipnt API.pdb
+C:\Users\rinku\.copilot\session-state\fa3fbcca-7ec7-4351-814a-e1f946f82195\api-build\bin\Debug\net10.0\bin\Debug\net10.0\BuildHost-net472\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.exe.config
+C:\Users\rinku\.copilot\session-state\fa3fbcca-7ec7-4351-814a-e1f946f82195\api-build\bin\Debug\net10.0\appsettings.Development.json
+C:\Users\rinku\.copilot\session-state\fa3fbcca-7ec7-4351-814a-e1f946f82195\api-build\bin\Debug\net10.0\appsettings.json
+C:\Users\rinku\.copilot\session-state\fa3fbcca-7ec7-4351-814a-e1f946f82195\api-build\bin\Debug\net10.0\bin\Debug\net10.0\appsettings.Development.json
+C:\Users\rinku\.copilot\session-state\fa3fbcca-7ec7-4351-814a-e1f946f82195\api-build\bin\Debug\net10.0\bin\Debug\net10.0\appsettings.json
+C:\Users\rinku\.copilot\session-state\fa3fbcca-7ec7-4351-814a-e1f946f82195\api-build\bin\Debug\net10.0\bin\Debug\net10.0\BuildHost-netcore\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.deps.json
+C:\Users\rinku\.copilot\session-state\fa3fbcca-7ec7-4351-814a-e1f946f82195\api-build\bin\Debug\net10.0\bin\Debug\net10.0\BuildHost-netcore\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.runtimeconfig.json
+C:\Users\rinku\.copilot\session-state\fa3fbcca-7ec7-4351-814a-e1f946f82195\api-build\bin\Debug\net10.0\bin\Debug\net10.0\skipnt API.deps.json
+C:\Users\rinku\.copilot\session-state\fa3fbcca-7ec7-4351-814a-e1f946f82195\api-build\bin\Debug\net10.0\bin\Debug\net10.0\skipnt API.runtimeconfig.dev.json
+C:\Users\rinku\.copilot\session-state\fa3fbcca-7ec7-4351-814a-e1f946f82195\api-build\bin\Debug\net10.0\bin\Debug\net10.0\skipnt API.runtimeconfig.json
+C:\Users\rinku\.copilot\session-state\fa3fbcca-7ec7-4351-814a-e1f946f82195\api-build\bin\Debug\net10.0\bin\Debug\net10.0\skipnt API.staticwebassets.endpoints.json
+C:\Users\rinku\.copilot\session-state\fa3fbcca-7ec7-4351-814a-e1f946f82195\api-build\bin\Debug\net10.0\bin\Debug\net10.0\skipnt API.staticwebassets.runtime.json
+C:\Users\rinku\.copilot\session-state\fa3fbcca-7ec7-4351-814a-e1f946f82195\api-build\bin\Debug\net10.0\skipnt API.staticwebassets.runtime.json
+C:\Users\rinku\.copilot\session-state\fa3fbcca-7ec7-4351-814a-e1f946f82195\api-build\bin\Debug\net10.0\skipnt API.staticwebassets.endpoints.json
+C:\Users\rinku\.copilot\session-state\fa3fbcca-7ec7-4351-814a-e1f946f82195\api-build\bin\Debug\net10.0\skipnt API.deps.json
+C:\Users\rinku\.copilot\session-state\fa3fbcca-7ec7-4351-814a-e1f946f82195\api-build\bin\Debug\net10.0\skipnt API.runtimeconfig.json
+C:\Users\rinku\.copilot\session-state\fa3fbcca-7ec7-4351-814a-e1f946f82195\api-build\bin\Debug\net10.0\skipnt API.runtimeconfig.dev.json
+C:\Users\rinku\.copilot\session-state\fa3fbcca-7ec7-4351-814a-e1f946f82195\api-build\bin\Debug\net10.0\skipnt API.dll
+C:\Users\rinku\.copilot\session-state\fa3fbcca-7ec7-4351-814a-e1f946f82195\api-build\bin\Debug\net10.0\skipnt API.pdb
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-build-verify\Debug\net10.0\bin\Debug\net10.0\BuildHost-net472\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.exe.config
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-build-verify\Debug\net10.0\appsettings.Development.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-build-verify\Debug\net10.0\appsettings.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-build-verify\Debug\net10.0\bin\Debug\net10.0\appsettings.Development.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-build-verify\Debug\net10.0\bin\Debug\net10.0\appsettings.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-build-verify\Debug\net10.0\bin\Debug\net10.0\BuildHost-netcore\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.deps.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-build-verify\Debug\net10.0\bin\Debug\net10.0\BuildHost-netcore\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.runtimeconfig.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-build-verify\Debug\net10.0\bin\Debug\net10.0\skipnt API.deps.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-build-verify\Debug\net10.0\bin\Debug\net10.0\skipnt API.runtimeconfig.dev.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-build-verify\Debug\net10.0\bin\Debug\net10.0\skipnt API.runtimeconfig.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-build-verify\Debug\net10.0\bin\Debug\net10.0\skipnt API.staticwebassets.endpoints.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-build-verify\Debug\net10.0\bin\Debug\net10.0\skipnt API.staticwebassets.runtime.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-build-verify\Debug\net10.0\skipnt API.staticwebassets.runtime.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-build-verify\Debug\net10.0\skipnt API.staticwebassets.endpoints.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-build-verify\Debug\net10.0\skipnt API.exe
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-build-verify\Debug\net10.0\skipnt API.deps.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-build-verify\Debug\net10.0\skipnt API.runtimeconfig.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-build-verify\Debug\net10.0\skipnt API.runtimeconfig.dev.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-build-verify\Debug\net10.0\skipnt API.dll
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-build-verify\Debug\net10.0\skipnt API.pdb
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-379490965b3f4e7695f6a3581ad78184\bin\Debug\net10.0\bin\Debug\net10.0\BuildHost-net472\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.exe.config
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-379490965b3f4e7695f6a3581ad78184\bin\Debug\net10.0\appsettings.Development.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-379490965b3f4e7695f6a3581ad78184\bin\Debug\net10.0\appsettings.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-379490965b3f4e7695f6a3581ad78184\bin\Debug\net10.0\bin\Debug\net10.0\appsettings.Development.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-379490965b3f4e7695f6a3581ad78184\bin\Debug\net10.0\bin\Debug\net10.0\appsettings.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-379490965b3f4e7695f6a3581ad78184\bin\Debug\net10.0\bin\Debug\net10.0\BuildHost-netcore\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.deps.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-379490965b3f4e7695f6a3581ad78184\bin\Debug\net10.0\bin\Debug\net10.0\BuildHost-netcore\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.runtimeconfig.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-379490965b3f4e7695f6a3581ad78184\bin\Debug\net10.0\bin\Debug\net10.0\skipnt API.deps.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-379490965b3f4e7695f6a3581ad78184\bin\Debug\net10.0\bin\Debug\net10.0\skipnt API.runtimeconfig.dev.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-379490965b3f4e7695f6a3581ad78184\bin\Debug\net10.0\bin\Debug\net10.0\skipnt API.runtimeconfig.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-379490965b3f4e7695f6a3581ad78184\bin\Debug\net10.0\bin\Debug\net10.0\skipnt API.staticwebassets.endpoints.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-379490965b3f4e7695f6a3581ad78184\bin\Debug\net10.0\bin\Debug\net10.0\skipnt API.staticwebassets.runtime.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-379490965b3f4e7695f6a3581ad78184\bin\Debug\net10.0\skipnt API.staticwebassets.runtime.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-379490965b3f4e7695f6a3581ad78184\bin\Debug\net10.0\skipnt API.staticwebassets.endpoints.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-379490965b3f4e7695f6a3581ad78184\bin\Debug\net10.0\skipnt API.exe
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-379490965b3f4e7695f6a3581ad78184\bin\Debug\net10.0\skipnt API.deps.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-379490965b3f4e7695f6a3581ad78184\bin\Debug\net10.0\skipnt API.runtimeconfig.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-379490965b3f4e7695f6a3581ad78184\bin\Debug\net10.0\skipnt API.runtimeconfig.dev.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-379490965b3f4e7695f6a3581ad78184\bin\Debug\net10.0\skipnt API.dll
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-379490965b3f4e7695f6a3581ad78184\bin\Debug\net10.0\skipnt API.pdb
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-803b6e240be44dcdb00b6687effc9226\bin\Debug\net10.0\bin\Debug\net10.0\BuildHost-net472\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.exe.config
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-803b6e240be44dcdb00b6687effc9226\bin\Debug\net10.0\appsettings.Development.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-803b6e240be44dcdb00b6687effc9226\bin\Debug\net10.0\appsettings.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-803b6e240be44dcdb00b6687effc9226\bin\Debug\net10.0\bin\Debug\net10.0\appsettings.Development.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-803b6e240be44dcdb00b6687effc9226\bin\Debug\net10.0\bin\Debug\net10.0\appsettings.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-803b6e240be44dcdb00b6687effc9226\bin\Debug\net10.0\bin\Debug\net10.0\BuildHost-netcore\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.deps.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-803b6e240be44dcdb00b6687effc9226\bin\Debug\net10.0\bin\Debug\net10.0\BuildHost-netcore\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.runtimeconfig.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-803b6e240be44dcdb00b6687effc9226\bin\Debug\net10.0\bin\Debug\net10.0\skipnt API.deps.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-803b6e240be44dcdb00b6687effc9226\bin\Debug\net10.0\bin\Debug\net10.0\skipnt API.runtimeconfig.dev.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-803b6e240be44dcdb00b6687effc9226\bin\Debug\net10.0\bin\Debug\net10.0\skipnt API.runtimeconfig.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-803b6e240be44dcdb00b6687effc9226\bin\Debug\net10.0\bin\Debug\net10.0\skipnt API.staticwebassets.endpoints.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-803b6e240be44dcdb00b6687effc9226\bin\Debug\net10.0\bin\Debug\net10.0\skipnt API.staticwebassets.runtime.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-803b6e240be44dcdb00b6687effc9226\bin\Debug\net10.0\skipnt API.staticwebassets.runtime.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-803b6e240be44dcdb00b6687effc9226\bin\Debug\net10.0\skipnt API.staticwebassets.endpoints.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-803b6e240be44dcdb00b6687effc9226\bin\Debug\net10.0\skipnt API.exe
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-803b6e240be44dcdb00b6687effc9226\bin\Debug\net10.0\skipnt API.deps.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-803b6e240be44dcdb00b6687effc9226\bin\Debug\net10.0\skipnt API.runtimeconfig.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-803b6e240be44dcdb00b6687effc9226\bin\Debug\net10.0\skipnt API.runtimeconfig.dev.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-803b6e240be44dcdb00b6687effc9226\bin\Debug\net10.0\skipnt API.dll
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-803b6e240be44dcdb00b6687effc9226\bin\Debug\net10.0\skipnt API.pdb
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-model-check-9e02372ed8b64e2e808cb132f5f3e3fb\bin\Debug\net10.0\bin\Debug\net10.0\BuildHost-net472\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.exe.config
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-model-check-9e02372ed8b64e2e808cb132f5f3e3fb\bin\Debug\net10.0\appsettings.Development.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-model-check-9e02372ed8b64e2e808cb132f5f3e3fb\bin\Debug\net10.0\appsettings.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-model-check-9e02372ed8b64e2e808cb132f5f3e3fb\bin\Debug\net10.0\bin\Debug\net10.0\appsettings.Development.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-model-check-9e02372ed8b64e2e808cb132f5f3e3fb\bin\Debug\net10.0\bin\Debug\net10.0\appsettings.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-model-check-9e02372ed8b64e2e808cb132f5f3e3fb\bin\Debug\net10.0\bin\Debug\net10.0\BuildHost-netcore\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.deps.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-model-check-9e02372ed8b64e2e808cb132f5f3e3fb\bin\Debug\net10.0\bin\Debug\net10.0\BuildHost-netcore\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.runtimeconfig.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-model-check-9e02372ed8b64e2e808cb132f5f3e3fb\bin\Debug\net10.0\bin\Debug\net10.0\skipnt API.deps.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-model-check-9e02372ed8b64e2e808cb132f5f3e3fb\bin\Debug\net10.0\bin\Debug\net10.0\skipnt API.runtimeconfig.dev.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-model-check-9e02372ed8b64e2e808cb132f5f3e3fb\bin\Debug\net10.0\bin\Debug\net10.0\skipnt API.runtimeconfig.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-model-check-9e02372ed8b64e2e808cb132f5f3e3fb\bin\Debug\net10.0\bin\Debug\net10.0\skipnt API.staticwebassets.endpoints.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-model-check-9e02372ed8b64e2e808cb132f5f3e3fb\bin\Debug\net10.0\bin\Debug\net10.0\skipnt API.staticwebassets.runtime.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-model-check-9e02372ed8b64e2e808cb132f5f3e3fb\bin\Debug\net10.0\skipnt API.staticwebassets.runtime.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-model-check-9e02372ed8b64e2e808cb132f5f3e3fb\bin\Debug\net10.0\skipnt API.staticwebassets.endpoints.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-model-check-9e02372ed8b64e2e808cb132f5f3e3fb\bin\Debug\net10.0\skipnt API.exe
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-model-check-9e02372ed8b64e2e808cb132f5f3e3fb\bin\Debug\net10.0\skipnt API.deps.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-model-check-9e02372ed8b64e2e808cb132f5f3e3fb\bin\Debug\net10.0\skipnt API.runtimeconfig.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-model-check-9e02372ed8b64e2e808cb132f5f3e3fb\bin\Debug\net10.0\skipnt API.runtimeconfig.dev.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-model-check-9e02372ed8b64e2e808cb132f5f3e3fb\bin\Debug\net10.0\skipnt API.dll
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-model-check-9e02372ed8b64e2e808cb132f5f3e3fb\bin\Debug\net10.0\skipnt API.pdb
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-model-check-4b956237749c452c9e12d949d4fe949a\bin\Debug\net10.0\bin\Debug\net10.0\BuildHost-net472\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.exe.config
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-model-check-4b956237749c452c9e12d949d4fe949a\bin\Debug\net10.0\appsettings.Development.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-model-check-4b956237749c452c9e12d949d4fe949a\bin\Debug\net10.0\appsettings.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-model-check-4b956237749c452c9e12d949d4fe949a\bin\Debug\net10.0\bin\Debug\net10.0\appsettings.Development.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-model-check-4b956237749c452c9e12d949d4fe949a\bin\Debug\net10.0\bin\Debug\net10.0\appsettings.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-model-check-4b956237749c452c9e12d949d4fe949a\bin\Debug\net10.0\bin\Debug\net10.0\BuildHost-netcore\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.deps.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-model-check-4b956237749c452c9e12d949d4fe949a\bin\Debug\net10.0\bin\Debug\net10.0\BuildHost-netcore\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.runtimeconfig.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-model-check-4b956237749c452c9e12d949d4fe949a\bin\Debug\net10.0\bin\Debug\net10.0\skipnt API.deps.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-model-check-4b956237749c452c9e12d949d4fe949a\bin\Debug\net10.0\bin\Debug\net10.0\skipnt API.runtimeconfig.dev.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-model-check-4b956237749c452c9e12d949d4fe949a\bin\Debug\net10.0\bin\Debug\net10.0\skipnt API.runtimeconfig.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-model-check-4b956237749c452c9e12d949d4fe949a\bin\Debug\net10.0\bin\Debug\net10.0\skipnt API.staticwebassets.endpoints.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-model-check-4b956237749c452c9e12d949d4fe949a\bin\Debug\net10.0\bin\Debug\net10.0\skipnt API.staticwebassets.runtime.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-model-check-4b956237749c452c9e12d949d4fe949a\bin\Debug\net10.0\skipnt API.staticwebassets.runtime.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-model-check-4b956237749c452c9e12d949d4fe949a\bin\Debug\net10.0\skipnt API.staticwebassets.endpoints.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-model-check-4b956237749c452c9e12d949d4fe949a\bin\Debug\net10.0\skipnt API.exe
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-model-check-4b956237749c452c9e12d949d4fe949a\bin\Debug\net10.0\skipnt API.deps.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-model-check-4b956237749c452c9e12d949d4fe949a\bin\Debug\net10.0\skipnt API.runtimeconfig.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-model-check-4b956237749c452c9e12d949d4fe949a\bin\Debug\net10.0\skipnt API.runtimeconfig.dev.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-model-check-4b956237749c452c9e12d949d4fe949a\bin\Debug\net10.0\skipnt API.dll
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-model-check-4b956237749c452c9e12d949d4fe949a\bin\Debug\net10.0\skipnt API.pdb
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-update-d0a13e6e38644df2a9fe1ca2a70b9fe1\bin\Debug\net10.0\bin\Debug\net10.0\BuildHost-net472\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.exe.config
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-update-d0a13e6e38644df2a9fe1ca2a70b9fe1\bin\Debug\net10.0\appsettings.Development.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-update-d0a13e6e38644df2a9fe1ca2a70b9fe1\bin\Debug\net10.0\appsettings.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-update-d0a13e6e38644df2a9fe1ca2a70b9fe1\bin\Debug\net10.0\bin\Debug\net10.0\appsettings.Development.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-update-d0a13e6e38644df2a9fe1ca2a70b9fe1\bin\Debug\net10.0\bin\Debug\net10.0\appsettings.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-update-d0a13e6e38644df2a9fe1ca2a70b9fe1\bin\Debug\net10.0\bin\Debug\net10.0\BuildHost-netcore\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.deps.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-update-d0a13e6e38644df2a9fe1ca2a70b9fe1\bin\Debug\net10.0\bin\Debug\net10.0\BuildHost-netcore\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.runtimeconfig.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-update-d0a13e6e38644df2a9fe1ca2a70b9fe1\bin\Debug\net10.0\bin\Debug\net10.0\skipnt API.deps.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-update-d0a13e6e38644df2a9fe1ca2a70b9fe1\bin\Debug\net10.0\bin\Debug\net10.0\skipnt API.runtimeconfig.dev.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-update-d0a13e6e38644df2a9fe1ca2a70b9fe1\bin\Debug\net10.0\bin\Debug\net10.0\skipnt API.runtimeconfig.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-update-d0a13e6e38644df2a9fe1ca2a70b9fe1\bin\Debug\net10.0\bin\Debug\net10.0\skipnt API.staticwebassets.endpoints.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-update-d0a13e6e38644df2a9fe1ca2a70b9fe1\bin\Debug\net10.0\bin\Debug\net10.0\skipnt API.staticwebassets.runtime.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-update-d0a13e6e38644df2a9fe1ca2a70b9fe1\bin\Debug\net10.0\skipnt API.staticwebassets.runtime.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-update-d0a13e6e38644df2a9fe1ca2a70b9fe1\bin\Debug\net10.0\skipnt API.staticwebassets.endpoints.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-update-d0a13e6e38644df2a9fe1ca2a70b9fe1\bin\Debug\net10.0\skipnt API.exe
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-update-d0a13e6e38644df2a9fe1ca2a70b9fe1\bin\Debug\net10.0\skipnt API.deps.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-update-d0a13e6e38644df2a9fe1ca2a70b9fe1\bin\Debug\net10.0\skipnt API.runtimeconfig.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-update-d0a13e6e38644df2a9fe1ca2a70b9fe1\bin\Debug\net10.0\skipnt API.runtimeconfig.dev.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-update-d0a13e6e38644df2a9fe1ca2a70b9fe1\bin\Debug\net10.0\skipnt API.dll
+C:\Users\rinku\AppData\Local\Temp\skipnt-ef-update-d0a13e6e38644df2a9fe1ca2a70b9fe1\bin\Debug\net10.0\skipnt API.pdb
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-11cc1fadb9924d0ba5f1c81bbc0eecd5\bin\Debug\net10.0\bin\Debug\net10.0\BuildHost-net472\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.exe.config
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-11cc1fadb9924d0ba5f1c81bbc0eecd5\bin\Debug\net10.0\appsettings.Development.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-11cc1fadb9924d0ba5f1c81bbc0eecd5\bin\Debug\net10.0\appsettings.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-11cc1fadb9924d0ba5f1c81bbc0eecd5\bin\Debug\net10.0\bin\Debug\net10.0\appsettings.Development.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-11cc1fadb9924d0ba5f1c81bbc0eecd5\bin\Debug\net10.0\bin\Debug\net10.0\appsettings.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-11cc1fadb9924d0ba5f1c81bbc0eecd5\bin\Debug\net10.0\bin\Debug\net10.0\BuildHost-netcore\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.deps.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-11cc1fadb9924d0ba5f1c81bbc0eecd5\bin\Debug\net10.0\bin\Debug\net10.0\BuildHost-netcore\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.runtimeconfig.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-11cc1fadb9924d0ba5f1c81bbc0eecd5\bin\Debug\net10.0\bin\Debug\net10.0\skipnt API.deps.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-11cc1fadb9924d0ba5f1c81bbc0eecd5\bin\Debug\net10.0\bin\Debug\net10.0\skipnt API.runtimeconfig.dev.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-11cc1fadb9924d0ba5f1c81bbc0eecd5\bin\Debug\net10.0\bin\Debug\net10.0\skipnt API.runtimeconfig.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-11cc1fadb9924d0ba5f1c81bbc0eecd5\bin\Debug\net10.0\bin\Debug\net10.0\skipnt API.staticwebassets.endpoints.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-11cc1fadb9924d0ba5f1c81bbc0eecd5\bin\Debug\net10.0\bin\Debug\net10.0\skipnt API.staticwebassets.runtime.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-11cc1fadb9924d0ba5f1c81bbc0eecd5\bin\Debug\net10.0\skipnt API.staticwebassets.runtime.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-11cc1fadb9924d0ba5f1c81bbc0eecd5\bin\Debug\net10.0\skipnt API.staticwebassets.endpoints.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-11cc1fadb9924d0ba5f1c81bbc0eecd5\bin\Debug\net10.0\skipnt API.exe
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-11cc1fadb9924d0ba5f1c81bbc0eecd5\bin\Debug\net10.0\skipnt API.deps.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-11cc1fadb9924d0ba5f1c81bbc0eecd5\bin\Debug\net10.0\skipnt API.runtimeconfig.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-11cc1fadb9924d0ba5f1c81bbc0eecd5\bin\Debug\net10.0\skipnt API.runtimeconfig.dev.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-11cc1fadb9924d0ba5f1c81bbc0eecd5\bin\Debug\net10.0\skipnt API.dll
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-check-11cc1fadb9924d0ba5f1c81bbc0eecd5\bin\Debug\net10.0\skipnt API.pdb
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-verify\appsettings.Development.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-verify\appsettings.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-verify\skipnt API.staticwebassets.runtime.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-verify\skipnt API.staticwebassets.endpoints.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-verify\skipnt API.deps.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-verify\skipnt API.runtimeconfig.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-verify\skipnt API.runtimeconfig.dev.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-verify\skipnt API.dll
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-verify\skipnt API.pdb
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-build\appsettings.Development.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-build\appsettings.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-build\skipnt API.staticwebassets.runtime.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-build\skipnt API.staticwebassets.endpoints.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-build\skipnt API.exe
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-build\skipnt API.deps.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-build\skipnt API.runtimeconfig.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-build\skipnt API.runtimeconfig.dev.json
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-build\skipnt API.dll
+C:\Users\rinku\AppData\Local\Temp\skipnt-api-build\skipnt API.pdb

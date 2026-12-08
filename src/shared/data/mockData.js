@@ -7,12 +7,6 @@ export const students = [
   { id: 6, nombre: 'Mateo', apellido: 'García León', control: '21430040', grupo: '2°A', calificacion: 5.9, asistencias: 15, retardos: 3, justificaciones: 1, estado: 'Reprobado', hoy: 'Falta', hora: '--:--' },
 ]
 
-export const groups = [
-  { id: '3B', grado: '3°B', materia: 'Matemáticas III', aula: 'Aula A-3', horario: '10:00 – 11:00', alumnos: 32, asistencia: 87, horaEntrada: '10:00', minAsistencias: 24, puerta: 'Bloqueo activo' },
-  { id: '2A', grado: '2°A', materia: 'Álgebra Lineal', aula: 'Aula B-1', horario: '11:00 – 12:00', alumnos: 28, asistencia: 79, horaEntrada: '11:00', minAsistencias: 22, puerta: 'Acceso libre' },
-  { id: '1C', grado: '1°C', materia: 'Aritmética Básica', aula: 'Aula A-1', horario: '12:00 – 13:00', alumnos: 30, asistencia: 93, horaEntrada: '12:00', minAsistencias: 25, puerta: 'Bloqueo activo' },
-]
-
 export const teachers = [
   { id: 'T1', nombre: 'Mtro. Alan Reyes', iniciales: 'AR', area: 'Matemáticas', correo: 'alan.reyes@escuela.edu.mx', grupos: ['3°B · Matemáticas III', '2°A · Álgebra Lineal', '1°C · Aritmética Básica'], asistencia: 'Validada' },
   { id: 'T2', nombre: 'Mtra. Laura Sánchez', iniciales: 'LS', area: 'Física y Química', correo: 'laura.sanchez@escuela.edu.mx', grupos: ['3°A · Física II', '2°B · Química General'], asistencia: 'Pendiente' },

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 
-export function TopBar({ role, darkMode, onThemeChange }) {
+export function TopBar({ role, darkMode, onThemeChange, onLogout }) {
   const [now, setNow] = useState(() => new Date())
   useEffect(() => {
     const timer = window.setInterval(() => setNow(new Date()), 1000)
@@ -24,6 +24,7 @@ export function TopBar({ role, darkMode, onThemeChange }) {
           <span>{darkMode ? '☾' : '☼'}</span><span className="theme-label">Fondo claro / oscuro</span>
           <span className={`switch-track${darkMode ? ' switch-on' : ''}`}><i /></span>
         </button>
+        <button className="button-quiet" type="button" onClick={onLogout}>Cerrar sesión</button>
       </div>
     </header>
   )
